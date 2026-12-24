@@ -1,29 +1,39 @@
-// オフラインでも開けるようにするための仕組み。
-// 一度開いたファイルを端末に取っておき、次からは手元の控えをすぐ出しつつ裏で新しい版を取りにいく。
-// 更新を確実に反映したいときは、下の名前の数字を上げる。
-const CACHE = 'film-note-v1';
+// 通信なしでも開けるようにするための仕組み。
+// 開くときは端末の控えをすぐ出す。新しい版が置かれていたら裏で取り込み、画面に「更新する」を出す。
+// ファイルを直して公開するときは、下の数字と、index.html の先頭にある data-app の数字を、同じ数に1つずつ上げる。
+// 数が食い違っている間は取り込まないので、片方だけアップロードしても古い版のまま動き続ける。
+const VERSION = 2;
+const PREFIX = 'film-note-v';
+const CACHE = PREFIX + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
-  self.skipWaiting();
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})));
+    const page = await (await c.match('./index.html')).text();
+    if (!page.includes(`data-app="${VERSION}"`)) { await caches.delete(CACHE); throw new Error('index.html と sw.js の版が違います'); }
+    // 最初の版（v1）の画面には「更新する」が無いので、そこからの1回だけは待たずに入れ替える。
+    if ((await caches.keys()).includes(PREFIX + '1')) await self.skipWaiting();
+  })());
 });
 
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
+  // 同じ場所に置いた別のアプリの控えは消さない。
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(hit => {
-    const net = fetch(e.request).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return res;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const hit = await c.match(e.request, {ignoreSearch: true}) || (e.request.mode === 'navigate' ? await c.match('./index.html') : null);
+    return hit || fetch(e.request);
+  })());
 });

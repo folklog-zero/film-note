@@ -1,7 +1,7 @@
 {
   "name": "フィルム撮影手帳",
   "short_name": "フィルム手帳",
-  "description": "フィルムカメラの装填・コマの記録と、露出計・被写界深度・光の時刻",
+  "description": "フィルムカメラの装填・コマの記録と、露出計・撮影のヒント・光の時刻",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
