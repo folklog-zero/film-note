@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-app="2">
+<html lang="ja" data-app="3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,7 +91,7 @@ background-size:100% 6px,100% 6px;background-position:0 4px,0 calc(100% - 4px);b
 .gauge{order:0;position:sticky;top:var(--stick,48px);z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px 10px;text-align:center;box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
 .ctl{order:1;display:grid;gap:20px}
 .res{order:2}
-.gauge svg{display:block;width:100%;max-width:420px;max-height:100px;margin:auto}
+.gauge svg{display:block;width:100%;max-width:420px;max-height:96px;margin:auto}
 @media(min-width:900px){.meter{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
 .mcol{display:grid;gap:14px;position:sticky;top:calc(var(--stick,48px) + 16px)}.gauge{position:static;padding:14px 16px 16px}.gauge svg{max-height:none}}
 .verdict{font-size:clamp(24px,5vw,34px);font-weight:600;line-height:1.15;margin:2px 0 0}
@@ -234,6 +234,51 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 #upd{border:1px solid var(--chrome);position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 18px;display:flex;gap:14px;align-items:center;font-size:15px;white-space:nowrap}
 #upd .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 @media(max-width:380px){.fin,.fin.f3{grid-template-columns:repeat(2,minmax(0,1fr))}.frames li .fin input{grid-column:1/-1}.sunpos{grid-template-columns:96px minmax(0,1fr)}.sunpos svg{width:96px;height:96px}}
+/* 露出の1画面目：測り方、映像、針、絞りとシャッター、ボタンの順。映像の大きさは fitLive() が残りの高さから決める */
+#v-meter .band{padding-top:10px}
+.meter{gap:10px}
+.ctl{display:contents}
+.o-src{order:0}.o-live{order:1}.gauge{order:2}.acts{order:3}.o-pick{order:4}.o-low{order:7}#adj-box{order:5}.res{order:6}
+.o-low,.o-pick{margin-top:8px}
+.o-src .seg button{min-height:42px}
+.lvgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.lvgrid.wide{grid-template-columns:minmax(0,1fr)}
+.live{aspect-ratio:auto;margin:0}
+.live video{object-fit:contain}
+.lvside{display:flex;flex-direction:column;gap:8px;min-width:0;height:100%}
+.lvside b#lv-ev{font-size:30px;line-height:1.1;font-weight:600}
+#lv-st{font-size:13px;line-height:1.4;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.lvside .seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);flex:none}
+.lvside .seg button{min-height:44px;font-size:13px;padding:0}
+#quick{padding:6px 8px;line-height:1.3;font-size:15px;display:block;width:100%}#quick b{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.lv-msg{pointer-events:auto;align-content:center;gap:12px;z-index:3;line-height:1.5}
+.lv-msg p{margin:0}.lv-msg .btn{width:100%;max-width:220px;font-size:15px;padding:0 8px}
+.lv-msg.solid{background:rgba(12,12,11,.86)}
+#lv-ov{z-index:1}
+#shot-cv{z-index:2;object-fit:contain;background:#000}
+#shot-back{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;font-size:15px;border-color:transparent;background:rgba(247,246,242,.94);color:#161615;white-space:nowrap}
+#shotbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+#shotbar .btn{font-size:14px;padding:0 4px}
+#shot-thb{padding:2px!important;min-height:0}#shot-thb canvas{display:block;width:33px;height:44px;border-radius:7px}
+.acts{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:8px}.acts span span{white-space:nowrap}
+.acts .btn{min-height:56px;font-size:17px;font-weight:600;padding:0 8px}
+.acts.one{grid-template-columns:minmax(0,1fr)}
+.gauge{padding:6px 12px 10px}
+.g-iso,.g-adj{position:absolute;top:8px;font-size:13px;color:var(--mute);line-height:1.35;font-variant-numeric:tabular-nums}.g-iso{left:12px;text-align:left}.g-adj{right:12px;text-align:right}
+.gauge .ctl-h{margin-bottom:4px;font-size:14px}
+.gauge .ft{margin-top:4px}
+.fold{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.fold[open]{padding-bottom:16px}
+.fold>summary{font-weight:600}.fold>summary small{font-weight:400;font-size:14px;color:var(--mute)}
+.fold>summary::after{content:'開く';margin-left:auto;font-weight:400;font-size:14px;color:var(--mute)}.fold[open]>summary::after{content:'閉じる'}
+.fold>summary small{flex:1 1 auto}
+.fold>.g2,.fold>.stack{margin-top:10px}
+.stack{display:grid;gap:14px}
+.stack .check{border-top:0;padding:4px 0}
+#cam-note{margin:0 0 12px}#cam-note:empty{display:none}#cam-note p{margin:0 0 10px}
+@media(max-width:899px){.res{padding:12px 16px}}
+@media(min-width:900px){.meter{gap:28px}.mcol{gap:14px}.ctl{display:grid;gap:18px}.o-low,.o-pick{margin-top:0}.lvgrid .live{margin:0}}
+@media(max-height:745px) and (max-width:899px){.gauge svg{max-height:78px}.acts .btn{min-height:48px}.o-src .seg button{min-height:38px}.lvside{gap:6px}.lvside .seg button{min-height:36px}#quick{padding:2px 8px;font-size:13px}#quick b{font-size:17px}#shotbar .btn{min-height:38px}#shot-thb canvas{width:26px;height:35px}.lvside b#lv-ev{font-size:26px}.gauge .verdict{font-size:22px}#v-meter .band{padding-top:8px}.top{padding-top:8px;padding-bottom:3px}.meter{gap:8px}}
 </style>
 </head>
 <body>
@@ -245,63 +290,70 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 <section class="view" id="v-roll"></section>
 
 <section class="view" id="v-meter" hidden><div class="band">
- <div class="meter">
+ <div class="meter" id="meter">
   <div class="mcol">
-   <div class="gauge" id="gauge"><div id="dial"></div><p class="verdict" id="v-main" aria-live="polite"></p>
+   <div class="gauge" id="gauge"><span class="g-iso" id="g-iso"></span><span class="g-adj" id="g-adj"></span><div id="dial"></div><p class="verdict" id="v-main" aria-live="polite"></p>
     <div class="ft">
     <div><p class="ctl-h">絞り</p><div class="step"><button class="btn" data-act="f-" aria-label="開ける">‹</button><select id="m-f" aria-label="絞り"></select><button class="btn" data-act="f+" aria-label="絞る">›</button></div></div>
     <div><p class="ctl-h">シャッター速度</p><div class="step"><button class="btn" data-act="t-" aria-label="遅くする">‹</button><select id="m-t" aria-label="シャッター速度"></select><button class="btn" data-act="t+" aria-label="速くする">›</button></div></div>
    </div>
    </div>
+   <div class="acts" id="acts"><button class="btn" data-act="lv-hold" id="lv-holdbtn">値を固定</button><button class="btn pri" data-act="logshot">この露出で1枚撮った</button></div>
    <div class="card res"><p id="v-sub"></p><p class="small muted" id="v-ev"></p><ul class="sugg" id="v-sugg"></ul></div>
   </div>
   <div class="ctl">
-   <div class="blk"><button class="btn pri big" data-act="logshot">この露出で1枚撮った</button><div id="m-aim"></div></div>
-   <div class="card nowhint" id="m-hint"></div>
-   <div class="blk"><p class="ctl-h">明るさの決め方</p>
-    <div class="seg seg4" role="group" aria-label="明るさの決め方"><button data-src="scene">状況</button><button data-src="live">ライブ</button><button data-src="photo">写真</button><button data-src="ev">EV入力</button></div>
-   </div>
-   <div class="blk" id="p-scene"><div class="chips" id="scene-chips"></div>
+   <div class="o-src"><div class="seg seg4" role="group" aria-label="明るさの決め方"><button data-src="scene">状況</button><button data-src="live">ライブ</button><button data-src="photo">写真</button><button data-src="ev">EV入力</button></div></div>
+   <div class="o-live" id="p-live" hidden><div class="lvgrid" id="lvgrid">
+    <div class="live" id="lv-box"><video id="lv" playsinline muted></video><canvas id="lv-ov" aria-label="カメラの映像。タップした所を測ります"></canvas><canvas id="shot-cv" hidden aria-label="撮った写真。タップした所を測り直します"></canvas>
+     <button class="btn" data-act="shot-back" id="shot-back" hidden>映像に戻る</button>
+     <div class="lv-msg" id="lv-msg"></div></div>
+    <div class="lvside"><b class="num" id="lv-ev">EV —</b><p id="lv-st"></p>
+     <div class="seg" role="group" aria-label="測る範囲"><button data-lm="avg">平均</button><button data-lm="center">中央</button><button data-lm="spot">スポット</button></div>
+     <button class="btn" data-act="quick" id="quick" hidden></button>
+     <div id="shotbar" hidden><button class="btn" data-act="shot-view" id="shot-thb" aria-label="撮った写真を大きく見る"><canvas id="shot-th" width="84" height="112"></canvas></button><button class="btn" data-act="shot-save">写真を保存</button></div></div>
+   </div></div>
+   <div class="o-pick blk" id="p-scene"><div id="cam-note"></div><div class="chips" id="scene-chips"></div>
     <p class="small muted" style="margin-top:10px">晴天・曇天などの値は、日の出の約2時間後から日の入りの約2時間前までの目安です（ISO100基準のEV）。</p><p class="small" id="sun-hint"></p></div>
-   <div class="blk" id="p-live" hidden>
-    <div class="live" id="lv-box"><video id="lv" playsinline muted></video><canvas id="lv-ov" aria-label="カメラの映像。タップした点をスポット測光します"></canvas><p class="lv-msg" id="lv-msg">「カメラを起動」を押すと、ここに映像が出ます。</p></div>
-    <div class="lvbar"><b class="num" id="lv-ev">EV —</b><span class="small muted" id="lv-st"></span></div>
-    <div class="row"><button class="btn" data-act="lv-start" id="lv-startbtn">カメラを起動</button><button class="btn" data-act="lv-hold" id="lv-holdbtn" disabled>値を固定</button></div>
-    <div style="margin-top:14px"><p class="ctl-h">測る範囲</p><div class="seg" role="group" aria-label="測る範囲"><button data-lm="avg">平均</button><button data-lm="center">中央</button><button data-lm="spot">スポット</button></div><p class="small muted" style="margin-top:6px">スポットは、映像の測りたい所をタップします。</p></div>
-    <div class="g2" style="margin-top:12px"><label>スマホのレンズのF値<input id="lv-n" inputmode="decimal"></label><label>使うカメラ<select id="lv-dev"><option value="">自動（背面）</option></select></label></div>
-    <div style="margin-top:12px"><p class="ctl-h">補正（スマホの癖）</p><div class="step" style="max-width:260px"><button class="btn" data-act="lcal-" aria-label="補正を減らす">‹</button><output id="lcal-out"></output><button class="btn" data-act="lcal+" aria-label="補正を増やす">›</button></div>
-     <p class="small muted" style="margin-top:6px">晴れた日中の順光の景色でEV15前後になるか、デジカメの露出計と同じ場面で比べて合わせてください。F値はスマホの仕様表に載っています（メインカメラの値）。</p></div>
-    <details style="margin-top:8px"><summary>この端末の対応状況</summary><p class="small" id="lv-mode-txt"></p>
-     <label>測り方<select id="lv-mode"><option value="auto">自動で選ぶ</option><option value="manual">手動露出に切り替えて測る</option><option value="report">自動露出の報告値を使う</option><option value="rel">明暗差だけ</option></select></label>
-     <pre id="lv-diag">カメラを起動すると表示されます。</pre><div class="row"><button class="btn" data-act="lv-copy">対応状況をコピー</button></div></details>
-   </div>
-   <div class="blk" id="p-photo" hidden>
-    <p class="small">スマホのカメラで撮った写真を、<b>写真ライブラリから</b>選んでください。写真に記録されたF値・シャッター速度・ISOから明るさを逆算します。</p>
-    <p class="small muted">このページから直接撮影すると、iPhoneでは露出の情報が消えることがあります。</p>
+   <div class="o-pick blk" id="p-photo" hidden>
+    <p class="small">スマホのカメラで撮った写真を、<b>写真ライブラリから</b>選んでください。写真に記録されたF値・シャッター速度・ISOから明るさを逆算し、中央部の値をすぐ露出計に入れます。</p>
+    <p class="small muted">選ぶ画面の中でその場で撮影すると、iPhoneでは露出の情報が消えることがあります。</p>
     <div class="row"><label class="btn" for="ph-in">写真を選ぶ</label></div><input id="ph-in" class="vh" type="file" accept="image/*">
     <div id="ph-out"></div>
     <div style="margin-top:12px"><p class="ctl-h">スマホの癖の補正（測った値に足します）</p>
      <div class="step" style="max-width:260px"><button class="btn" data-act="cal-" aria-label="補正を減らす">‹</button><output id="cal-out"></output><button class="btn" data-act="cal+" aria-label="補正を増やす">›</button></div>
      <p class="small muted" style="margin-top:6px">決め方の一例：晴れた日中の順光の景色を撮ってEV15前後になるか見る。デジカメ（X-T5など）の露出計と同じ場面で比べるのも手です。</p></div>
    </div>
-   <div class="blk" id="p-ev" hidden>
+   <div class="o-pick blk" id="p-ev" hidden>
     <div class="step" style="max-width:300px"><button class="btn" data-act="ev-" aria-label="EVを下げる">‹</button><output id="ev-out"></output><button class="btn" data-act="ev+" aria-label="EVを上げる">›</button></div>
     <p class="ctl-h" style="margin-top:16px">ほかのカメラの表示から換算</p>
     <div class="g3"><label>F値<input id="dc-f" inputmode="decimal" value="5.6"></label><label>シャッター<input id="dc-t" value="1/250"></label><label>ISO<input id="dc-iso" inputmode="numeric" value="200"></label></div>
     <div class="row" style="margin-top:10px"><button class="btn" data-act="dc">EVに換算してセット</button></div>
     <p class="small muted" style="margin-top:8px">デジカメの露出計の値を、感度の違うフィルムに置き換えるときに。シャッターは「1/250」や「2秒」の形で。</p>
    </div>
-   <div class="blk" id="adj-box"></div>
-   <div class="g2"><label>感度（ISO）<input id="m-iso" type="number" inputmode="numeric" min="1"></label><label>フィルムの種類<select id="m-type"></select></label></div>
-   <div><p class="ctl-h">補正 <output id="comp-out" class="num"></output></p><input type="range" id="m-comp" min="-9" max="9" step="1" aria-label="露出補正">
-    <p class="small muted">微調整用です。上のボタンの分とは別に足されます。夜の雰囲気を暗めに残したいときは−。</p></div>
-   <div class="g2"><label>フィルター倍数<select id="m-filt"></select></label><label>カメラ<select id="m-cam"></select></label></div>
+   <div class="o-low blk" id="adj-box"></div>
+   <div class="o-low" id="m-aim"></div>
+   <div class="o-low card nowhint" id="m-hint"></div>
+   <details class="o-low fold" id="film-set"><summary>フィルムと補正 <small id="film-sum"></small></summary><div class="stack">
+    <div class="g2"><label>感度（ISO）<input id="m-iso" type="number" inputmode="numeric" min="1"></label><label>フィルムの種類<select id="m-type"></select></label></div>
+    <div><p class="ctl-h">補正 <output id="comp-out" class="num"></output></p><input type="range" id="m-comp" min="-9" max="9" step="1" aria-label="露出補正">
+     <p class="small muted">微調整用です。上のボタンの分とは別に足されます。夜の雰囲気を暗めに残したいときは−。</p></div>
+    <div class="g2"><label>フィルター倍数<select id="m-filt"></select></label><label>カメラ<select id="m-cam"></select></label></div></div></details>
+   <details class="o-low fold" id="p-livecfg" hidden><summary>ライブ測光の設定</summary><div class="stack">
+    <label class="check"><input type="checkbox" id="lv-auto"><span>アプリを開いたら、自動でライブ測光を始める</span></label>
+    <div class="row"><button class="btn" data-act="lv-start" id="lv-startbtn">カメラを起動</button></div>
+    <div class="g2"><label id="lv-nl">スマホのレンズのF値<input id="lv-n" inputmode="decimal"></label><label>使うカメラ<select id="lv-dev"><option value="">自動（背面）</option></select></label></div>
+    <div><p class="ctl-h" id="lcal-h">補正（スマホの癖）</p><div class="step" style="max-width:260px"><button class="btn" data-act="lcal-" aria-label="補正を減らす">‹</button><output id="lcal-out"></output><button class="btn" data-act="lcal+" aria-label="補正を増やす">›</button></div>
+     <p class="small muted" style="margin-top:6px">晴れた日中の順光の景色でEV15前後になるか、デジカメの露出計と同じ場面で比べて合わせてください。<span id="lv-nh">F値はスマホの仕様表に載っています（メインカメラの値）。</span></p></div>
+    <label>測り方<select id="lv-mode"><option value="auto">自動で選ぶ</option><option value="manual">手動露出に切り替えて測る</option><option value="report">自動露出の報告値を使う</option><option value="rel">明暗差だけ</option></select></label>
+    <p class="small" id="lv-mode-txt" style="margin:0"></p>
+    <details><summary>この端末の対応状況</summary><pre id="lv-diag">カメラを起動すると表示されます。</pre><div class="row"><button class="btn" data-act="lv-copy">対応状況をコピー</button></div></details></div></details>
   </div>
  </div>
  <h2>同じ明るさになる組み合わせ</h2>
  <p class="small muted">行を押すと、その絞りとシャッター速度にします。</p>
  <div class="scroll"><table id="eq"></table></div>
 </div></section>
+
 
 <section class="view" id="v-hint" hidden></section>
 
@@ -490,7 +542,7 @@ const PLACES={here:['現在地',null,null],sapporo:['札幌',43.06,141.35],senda
 const CHECKS=[['装填するとき',[['c1','直射日光を避けて装填した（日陰か、体の影で）'],['c12','巻き取りスプールが外れる型なので、座って、落としても見つかる所で','kiev4'],['c2','フィルムの感度をこのアプリと揃えた'],['c3','巻き上げると巻き戻しノブが回る（フィルムが送られている印）。回らないときは、たるみか装填の失敗を疑う'],['c4','空送りして1枚目まで進め、カウンターを合わせた']]],['撮るとき',[['c5','レンズキャップを外した（レンジファインダーはファインダーをのぞいても気づけません）'],['c6','キエフは巻き上げてからシャッター速度を変える（取扱説明書の推奨）'],['c7','二重像を重ねてピントを合わせた'],['c8','キエフでストロボを使うならシャッターは1/25以下']]],['寒い日',[['c13','使わない間は、カメラをコートの内側に入れる'],['c14','巻き上げも巻き戻しも、ゆっくり一定に（冷えたフィルムは切れやすく、静電気の跡も出る）'],['c15','暖かい所へ入る前に、外で袋に入れて口を閉じる。常温に戻るまで開けない'],['c16','冷えきった直後の数コマは、いちばん速い速度と遅い速度を避ける（念のため）'],['c17','電池を使う機材は、予備の電池を体に近いポケットへ']]],['撮り終えたら',[['c9','巻き上げが固くなったら無理に巻かない'],['c18','巻き戻しノブを引き上げ、底のボタンを奥まで押し込んだまま、矢印の向きにゆっくり回す。途中で指を離さない（キエフ4）','kiev4'],['c19','底の鍵を赤い点に合わせてから、矢印の向きにゆっくり巻き戻す（キエフ4M）','kiev4m'],['c10','手応えがふっと軽くなり、最後まで巻き戻してから裏蓋を開ける'],['c11','増感・減感したなら、現像に出すときに伝える']]]];
 const DIST=[1,1.5,2,3,5,10],DFS=[1.4,2,2.8,4,5.6,8,11,16,22];
 
-const fresh=()=>({v:1,mainAt:0,settings:{calib:0,place:'tokyo',lat:35.68,lon:139.77,dfl:50,df:5.6,ds:3,hereLat:null,hereLon:null,hereAcc:null,hereAt:0,lvN:1.5,lvNmig:1,hintCat:'foot',seen:[],lcalib:0,lvMeter:'center',lvMode:'auto',lvDev:'',geoFrames:false},cameras:plain(DEF_CAMS),active:null,checks:{},myTips:[],topic:null,aim:null,
+const fresh=()=>({v:1,mainAt:0,settings:{calib:0,place:'tokyo',lat:35.68,lon:139.77,dfl:50,df:5.6,ds:3,hereLat:null,hereLon:null,hereAcc:null,hereAt:0,lvN:1.5,lvNmig:1,hintCat:'foot',seen:[],lcalib:0,lvMeter:'center',lvMode:'auto',lvDev:'',lvMain:'',autoLive:true,geoFrames:false},cameras:plain(DEF_CAMS),active:null,checks:{},myTips:[],topic:null,aim:null,
  exp:{src:'scene',scene:'sun',manualEv:12,photoRaw:null,photoLabel:'',liveEv:null,iso:200,type:'cn',comp:0,filt:0,camId:'kiev4m',f:16,t:1/250,dir:'front',subj:'mid'},rolls:{}});
 let state=fresh();
 /* 前の版の記録や書き出したファイルを、足りない項目を補って受け取る */
@@ -597,8 +649,8 @@ vr.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-cnt
  else if(act==='frame'){const inp=$(`.fnote[data-i="${+b.dataset.n-1}"]`,vr);if(inp){inp.scrollIntoView({block:'center',behavior:'smooth'});inp.focus({preventScroll:true});}}});
 
 /* ---------- 露出 ---------- */
-function baseEv(){const e=state.exp;if(e.src==='live')return LV.stream?(LV.hold?e.liveEv:LV.ev):e.liveEv;if(e.src==='scene')return (SCENES.find(x=>x.id===e.scene)||SCENES[1]).ev;if(e.src==='photo')return e.photoRaw==null?null:e.photoRaw+state.settings.calib;return e.manualEv;}
-function srcLabel(){const e=state.exp;if(e.src==='live'&&!LV.stream)return 'ライブ測光（前回固定した値）';if(e.src==='live')return 'ライブ測光（'+({avg:'平均',center:'中央',spot:'スポット'}[state.settings.lvMeter]||'')+(LV.hold?'・固定':'')+'）';if(e.src==='scene')return (SCENES.find(x=>x.id===e.scene)||SCENES[1]).name;if(e.src==='photo')return e.photoLabel||'写真';return 'EVを入力';}
+function baseEv(){const e=state.exp;if(e.src==='live')return shotMode()?shotEv():LV.stream?(LV.hold?e.liveEv:LV.ev):LV.kept&&!LV.starting?e.liveEv:null;if(e.src==='scene')return (SCENES.find(x=>x.id===e.scene)||SCENES[1]).ev;if(e.src==='photo')return e.photoRaw==null?null:e.photoRaw+state.settings.calib;return e.manualEv;}
+function srcLabel(){const e=state.exp;if(e.src==='live'&&shotMode())return SH?`撮って測った値（${shotName()}・${hm(new Date(SH.at))}）`:'ライブ測光';if(e.src==='live'&&!LV.stream)return 'ライブ測光（前回固定した値）';if(e.src==='live')return 'ライブ測光（'+({avg:'平均',center:'中央',spot:'スポット'}[state.settings.lvMeter]||'')+(LV.hold?'・固定':'')+'）';if(e.src==='scene')return (SCENES.find(x=>x.id===e.scene)||SCENES[1]).name;if(e.src==='photo')return e.photoLabel||'写真';return 'EVを入力';}
 function judge(d,ty){const L=LAT[ty]||LAT.cn,inR=r=>d>=r[0]-1e-6&&d<=r[1]+1e-6,over=d>0;
  if(inR(L.i))return {lv:0,t:'ちょうどいい',s:'このまま切って大丈夫そうです。'};
  if(inR(L.o))return {lv:1,t:over?'少し明るめ':'少し暗め',s:over?(ty==='rv'?'リバーサルは明るさがそのまま出ます。気になるなら少し絞って。':'ネガは明るめに強いので、許容範囲です。'):(ty==='rv'?'リバーサルなら、少し暗めでも色が濃くなる程度で済むことが多いです。':'ネガは暗めに弱いので、迷ったら明るい側へ。')};
@@ -615,16 +667,16 @@ function drawDial(){const ty=state.exp.type;if(dialType===ty)return;dialType=ty;
  $('#dial').innerHTML=`<svg viewBox="0 0 320 208" role="img" aria-label="露出のずれを示すメーター。濃い帯がちょうどいい範囲">${s}</svg>`;}
 function updateResult(){
  const e=state.exp,cam=camById(e.camId),base=baseEv(),g=$('#gauge'),sg=$('#v-sugg'),eq=$('#eq');
- if(base==null||!isFinite(base)){g.className='gauge';$('#needle').style.transform='rotate(0deg)';$('#v-main').textContent='明るさが未設定';$('#v-sub').textContent=e.src==='live'?'カメラを起動すると、ここに結果が出ます。明るさの絶対値が測れない端末では「状況」か「写真」を使ってください。':'写真を選んで「使う」を押すか、別の決め方を選んでください。';$('#v-ev').textContent='';sg.innerHTML='';eq.innerHTML='';return;}
+ if(base==null||!isFinite(base)){g.className='gauge';$('#needle').style.transform='rotate(0deg)';const wt=waitText();$('#v-main').textContent=wt[0];$('#v-sub').textContent=wt[1];quick(null);$('#v-ev').textContent='';sg.innerHTML='';eq.innerHTML='';gInfo();return;}
  const adjS=adjStop(),tgt=base+L2(e.iso/100)-e.comp-e.filt-adjS,set=L2(e.f*e.f/e.t),d=tgt-set,j=judge(d,e.type),k=2**tgt;
- g.className='gauge lv'+j.lv;$('#needle').style.transform=`rotate(${(clamp(d,-3.4,3.4)/3*62).toFixed(2)}deg)`;
+ g.className='gauge lv'+j.lv;gInfo();$('#needle').style.transform=`rotate(${(clamp(d,-3.4,3.4)/3*62).toFixed(2)}deg)`;
  $('#v-main').innerHTML=`${j.t}<span class="num">${fmtStops(d)}</span>`;
  const hand=e.t>1.01/cam.focal;
  $('#v-sub').textContent=j.s+(hand?` なお${fmtT(e.t)}は手ブレしやすい速さです（${cam.focal}mmなら1/${cam.focal}より速いと安心）。`:'');
  const adj=[];if(adjS)adj.push(adjName()+adjTxt(adjS));if(e.comp)adj.push('補正'+fmtStops(e.comp));if(e.filt)adj.push('フィルター'+fmtStops(e.filt));
  $('#v-ev').textContent=`${srcLabel()}：EV${fmtEv(base)}（ISO100基準）。ISO${e.iso}${adj.length?'・'+adj.join('・'):''}で必要な露出はEV${fmtEv(tgt)}、いまの設定はEV${fmtEv(set)}。`;
  const sp=cam.speeds,fs=cam.fs,slow=Math.max(...sp),fast=Math.min(...sp),fMin=Math.min(...fs),fMax=Math.max(...fs),tip=x=>Math.abs(x)>0.17?`（${fmtStops(x)}）`:'',items=[];
- const tA=e.f*e.f/k;
+ const tA=e.f*e.f/k;quick(tA,sp,slow,fast);
  if(tA>slow*1.12)items.push(`<b>${fmtF(e.f)}のままなら</b>最も遅い${fmtT(slow)}でも足りません。B（バルブ）で約${fmtSec(tA)}${tA>1?'。1秒を超える露光は、フィルムによって相反則不軌の補正が要ります（データシートを確認）':''}。`);
  else if(tA<fast/1.12)items.push(`<b>${fmtF(e.f)}のままなら</b>最高速の${fmtT(fast)}でも${fmtAbs(L2(fast/tA))}明るすぎます。絞るか、NDフィルターを。`);
  else{const tN=sp[idxNear(sp,tA)];items.push(`<b>${fmtF(e.f)}のままなら</b><span class="num">${fmtT(tN)}</span>${tip(L2(tN/tA))}`);}
@@ -645,14 +697,14 @@ function syncMeter(){
  $('#m-f').innerHTML=cam.fs.map((f,i)=>`<option value="${i}">${fmtF(f)}</option>`).join('');$('#m-f').value=String(idxNear(cam.fs,e.f));
  $('#m-t').innerHTML=cam.speeds.map((t,i)=>`<option value="${i}">${fmtT(t)}</option>`).join('');$('#m-t').value=String(idxNear(cam.speeds,e.t));
  $$('[data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src===e.src)));
- ['scene','live','photo','ev'].forEach(k=>$('#p-'+k).hidden=e.src!==k);
+ ['scene','live','photo','ev'].forEach(k=>$('#p-'+k).hidden=e.src!==k);$('#p-livecfg').hidden=e.src!=='live';if(e.src!=='scene')camNote('');$('#lv-auto').checked=!!state.settings.autoLive;filmSum();
  $$('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(e.src==='scene'&&b.dataset.scene===e.scene)));
  $('#m-iso').value=e.iso;$('#m-type').value=e.type;$('#m-comp').value=Math.round(e.comp*3);$('#comp-out').textContent=fmtStops(e.comp);
  $('#m-filt').value=String(Math.max(0,FILTS.findIndex(x=>Math.abs(x[1]-e.filt)<1e-6)));
  $('#ev-out').textContent='EV'+fmtEv(e.manualEv);$('#cal-out').textContent=fmtStops(state.settings.calib);
- $('[data-act="logshot"]').disabled=!state.active;$('[data-act="logshot"]').textContent=state.active?'この露出で1枚撮った':'フィルム未装填（記録タブで装填）';
- $('#lv-n').value=state.settings.lvN;$('#lcal-out').textContent=fmtStops(state.settings.lcalib);$('#lv-mode').value=state.settings.lvMode;lvUI();sunHint();
- drawDial();updateResult();renderAdj();renderNowHint();aimSync();}
+ $('[data-act="logshot"]').disabled=!state.active;$('[data-act="logshot"]').innerHTML=state.active?'<span><span>この露出で</span><wbr><span>1枚撮った</span></span>':'フィルム未装填';
+ $('#lv-n').value=state.settings.lvN;$('#lv-mode').value=state.settings.lvMode;lvUI();sunHint();
+ drawDial();updateResult();renderAdj();renderNowHint();aimSync();fitLive();}
 $('#scene-chips').innerHTML=SCENES.map(s=>`<button class="chip" data-scene="${s.id}"><span>${s.name}</span><small>EV${minus(s.r||s.ev)}</small></button>`).join('');
 $('#m-type').innerHTML=Object.entries(TYPES).map(([k,x])=>`<option value="${k}">${x}</option>`).join('');
 $('#m-filt').innerHTML=FILTS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
@@ -677,7 +729,8 @@ function parseExif(buf){
  if(!(o.t>0)&&isFinite(o.tv))o.t=2**-o.tv;if(!(o.f>0)&&isFinite(o.av))o.f=2**(o.av/2);
  return o.t>0&&o.f>0&&o.iso>0?o:null;}
 const loadImg=file=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('この形式の画像は表示できませんでした'));im.src=URL.createObjectURL(file);});
-function region(fn){let s=0,c=0,hi=0,lo=0;for(let y=0;y<ph.gh;y++)for(let x=0;x<ph.gw;x++){if(!fn(x,y))continue;const v=ph.Y[y*ph.gw+x];s+=v;c++;if(v>0.9)hi++;if(v<0.004)lo++;}return c?{y:s/c,hi:hi/c,lo:lo/c}:{y:0.18,hi:0,lo:0};}
+const region=fn=>regionOf(ph,fn);
+function regionOf(g,fn){let s=0,c=0,hi=0,lo=0;for(let y=0;y<g.gh;y++)for(let x=0;x<g.gw;x++){if(!fn(x,y))continue;const v=g.Y[y*g.gw+x];s+=v;c++;if(v>0.9)hi++;if(v<0.004)lo++;}return c?{y:s/c,hi:hi/c,lo:lo/c}:{y:0.18,hi:0,lo:0};}
 const phEv0=()=>ph&&ph.ex?L2(ph.ex.f*ph.ex.f/ph.ex.t)-L2(ph.ex.iso/100):null;
 async function onPhoto(file){
  const out=$('#ph-out');out.innerHTML='<p class="muted">読み込み中…</p>';
@@ -688,14 +741,14 @@ async function onPhoto(file){
   ph={img,w,h,gw,gh,Y,ex,spot:null};ph.avg=region(()=>true);ph.center=region((a,b)=>a>=gw*.3&&a<gw*.7&&b>=gh*.3&&b<gh*.7);
   out.innerHTML=`<canvas class="ph-cv" id="ph-cv" aria-label="選んだ写真。タップした点の明るさを測ります"></canvas><p class="small muted">写真をタップすると、その点だけの明るさ（スポット測光）も出ます。点線の枠が「中央部」です。</p><div id="ph-read"></div><p class="small" id="ph-info"></p>`;
   $('#ph-cv').addEventListener('click',ev=>{const b=ev.currentTarget.getBoundingClientRect(),sx=(ev.clientX-b.left)/b.width*gw,sy=(ev.clientY-b.top)/b.height*gh,r=Math.max(1.5,0.05*Math.min(gw,gh));
-   ph.spot={x:sx/gw,y:sy/gh,...region((a,q)=>(a+.5-sx)**2+(q+.5-sy)**2<=r*r)};phDraw();phRead();});
-  phDraw();phRead();
+   ph.spot={x:sx/gw,y0:sy/gh,...region((a,q)=>(a+.5-sx)**2+(q+.5-sy)**2<=r*r)};phDraw();phRead();});
+  phDraw();phRead();if(ph.ex)usePhoto('center');
  }catch(err){ph=null;out.innerHTML=`<p class="warn">写真を読み込めませんでした（${esc(err.message||err)}）。</p>`;}}
 function phDraw(){if(!ph)return;const c=$('#ph-cv');if(!c)return;const box=$('#ph-out').clientWidth;if(!box)return;
  const sc=Math.min(box/ph.w,Math.min(420,innerHeight*.55)/ph.h),W=Math.round(ph.w*sc),H=Math.round(ph.h*sc),dpr=Math.min(2,devicePixelRatio||1);
  c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.drawImage(ph.img,0,0,W,H);
  x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1.5;x.setLineDash([5,4]);x.strokeRect(W*.3,H*.3,W*.4,H*.4);x.setLineDash([]);
- if(ph.spot){const r=Math.max(10,.05*Math.min(W,H));x.lineWidth=3;x.strokeStyle='#ff5b3d';x.beginPath();x.arc(ph.spot.x*W,ph.spot.y*H,r,0,Math.PI*2);x.stroke();}}
+ if(ph.spot){const r=Math.max(10,.05*Math.min(W,H));x.lineWidth=3;x.strokeStyle='#ff5b3d';x.beginPath();x.arc(ph.spot.x*W,ph.spot.y0*H,r,0,Math.PI*2);x.stroke();}}
 function phRead(){if(!ph||!$('#ph-read'))return;const ev0=phEv0(),cal=state.settings.calib;
  const rows=[['avg','全体の平均',ph.avg],['center','中央部',ph.center]];if(ph.spot)rows.push(['spot','タップした点',ph.spot]);
  $('#ph-read').innerHTML=rows.map(([k,lab,r])=>{const clip=r.hi>0.25?'<br><span class="small warn">白飛び気味：実際はもっと明るいかも</span>':r.lo>0.25?'<br><span class="small warn">黒つぶれ気味：実際はもっと暗いかも</span>':'';
@@ -705,34 +758,135 @@ function phRead(){if(!ph||!$('#ph-read'))return;const ev0=phEv0(),cal=state.sett
   :'<span class="warn">この写真からは露出の情報（F値・シャッター速度・ISO）が読めませんでした。</span>写真の中の明るさの差（全体の平均との比較）だけ表示しています。写真ライブラリから選び直すか、「EVを入力」を使ってください。';}
 const phObs=new ResizeObserver(()=>phDraw());phObs.observe($('#p-photo'));
 
-/* ライブ測光 */
-const LV={stream:null,track:null,caps:{},mode:null,modeErr:'',t:1/125,iso:100,settle:0,ev:null,hold:false,spot:null,timer:null,reps:new Set(),ticks:0,last:null};
+/* ライブ測光
+   手動露出・報告値：映像から測り続ける（Androidなど、露出の値を教えてくれるブラウザ）
+   撮って測る：露出の値を教えてくれないブラウザ（iPhone）では、1枚撮って、写真に残った露出の記録から測る。
+   iPhoneで値が出ないからといって、推定のEVを実測のように出さないこと。 */
+const LV={stream:null,track:null,caps:{},mode:null,modeErr:'',t:1/125,iso:100,settle:0,ev:null,hold:false,spot:null,timer:null,reps:new Set(),ticks:0,last:null,seq:0,starting:false,want:false,kept:false,shotErr:''};
 const lvC=document.createElement('canvas'),lvX=lvC.getContext('2d',{willReadFrequently:true});let lvY=null;
-const lvMsg=m=>{const el=$('#lv-msg');el.textContent=m;el.hidden=!m;};
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const supC=()=>{const m=navigator.mediaDevices;return m&&m.getSupportedConstraints?m.getSupportedConstraints():{};};
+const canShot=()=>typeof ImageCapture==='function'&&!!ImageCapture.prototype.takePhoto&&!supC().exposureTime;
+const shotMode=()=>LV.mode==='shot';
+const camAuto=()=>state.exp.src==='live'&&LV.want&&!document.hidden;
+/* 映像の上に出す案内。btns は [属性, 文字] の並び */
+function lvMsg(m,btns,solid){const el=$('#lv-msg');el.hidden=!m;el.classList.toggle('solid',!!solid);el.innerHTML=m?`<p>${esc(m)}</p>${(btns||[]).map(([a,t])=>`<button class="btn" ${a}>${t}</button>`).join('')}`:'';}
+const TO_SCENE=['data-src="scene"','「状況」から選ぶ'],TO_PHOTO=['data-src="photo"','「写真」を使う'],TO_START=['data-act="lv-start"','カメラを起動'];
+function camNote(t){$('#cam-note').innerHTML=t?`<p class="note">${esc(t)}</p><button class="btn" data-src="live">もう一度カメラを試す</button>`:'';}
+/* 明るさがまだ分からないときに、針の下へ出す言葉 */
+function waitText(){const e=state.exp;
+ if(e.src!=='live')return ['明るさが未設定','写真を選ぶか、別の決め方を選んでください。'];
+ if(SHB)return ['撮影中…','動かさずに待ってください。'];
+ if(LV.starting)return ['カメラを起動中','確認が出たら「許可」を押してください。待たずに「状況」から選ぶこともできます。'];
+ if(!LV.stream)return ['明るさが未設定','カメラを起動すると、ここに結果が出ます。'];
+ if(shotMode())return ['まだ測っていません','映像の測りたい所をタップするか、「測る」を押すと、1枚撮って明るさを測ります。'];
+ if(LV.mode==='rel')return ['明るさが未設定','明るさの絶対値を測れない設定か端末です。「写真」か「状況」を使ってください。'];
+ return ['測光中…',''];}
+function gInfo(){const e=state.exp,n=adjStop()+e.comp+e.filt;$('#g-iso').textContent='ISO'+e.iso;$('#g-adj').textContent=n?'補正 計'+fmtStops(n):'';}
+function filmSum(){const e=state.exp;$('#film-sum').textContent=`ISO${e.iso}・${TYPES[e.type]||''}・${e.comp?'補正'+fmtStops(e.comp):'補正なし'}${e.filt?'・フィルター'+fmtStops(e.filt):''}・${camById(e.camId).name}`;}
+/* いまの絞りに合うシャッター速度を、映像の横から1回で合わせる */
+function quick(tA,sp,slow,fast){const b=$('#quick'),e=state.exp;if(tA==null||e.src!=='live'){b.hidden=true;return;}b.hidden=false;
+ if(tA>slow*1.12||tA<fast/1.12){b.disabled=true;b.innerHTML=`${fmtF(e.f)}では<b>${tA>slow?'暗すぎ':'明るすぎ'}</b>`;return;}
+ const ti=idxNear(sp,tA);b.dataset.qt=ti;b.disabled=e.t===sp[ti];b.innerHTML=`${fmtF(e.f)}なら<b>${fmtT(sp[ti])}</b>`;}
+function usePhoto(k){const r=ph&&ph[k],ev0=phEv0(),e=state.exp;if(!r||ev0==null)return false;e.photoRaw=ev0+L2(Math.max(r.y,1e-4)/0.18);e.photoLabel='写真（'+{avg:'全体の平均',center:'中央部',spot:'タップした点'}[k]+'）';e.src='photo';touchMain();syncMeter();toast('露出計にセットしました');return true;}
+/* 映像の大きさを決める。針とボタンまで1画面に収まる高さにする */
+function fitLive(){const g=$('#lvgrid'),W=g.clientWidth;if(!W||$('#v-meter').hidden||$('#p-live').hidden)return;
+ const v=$('#lv'),ar=v.videoWidth?v.videoWidth/v.videoHeight:(canShot()?3/4:9/16),wide=ar>1.15&&W<620,gap=10;g.classList.toggle('wide',wide);
+ let h=420;if(innerWidth<900){h=document.documentElement.clientHeight-(g.getBoundingClientRect().top+scrollY)-$('#gauge').offsetHeight-$('#acts').offsetHeight-gap*2-(navigator.standalone?30:10);if(wide)h-=$('.lvside').offsetHeight+gap;h=clamp(h,wide?150:210,560);}
+ h=Math.floor(Math.min(h,(wide?W:W-12-128)/ar));const s=$('#lv-box').style;s.height=h+'px';s.width=Math.round(h*ar)+'px';}
+{const ro=new ResizeObserver(()=>fitLive());['#gauge','#acts','.tabs','#v-meter'].forEach(q=>ro.observe($(q)));addEventListener('resize',fitLive);}
 const lvN=()=>{const n=+state.settings.lvN;return n>0?n:1.5};
 const snap=(v,r)=>r&&r.step>0?r.min+Math.round((v-r.min)/r.step)*r.step:v;
-function lvUI(){const on=!!LV.stream,hb=$('#lv-holdbtn');$('#lv-startbtn').textContent=on?'カメラを止める':'カメラを起動';hb.disabled=!on;hb.textContent=LV.hold?'固定を解除':'値を固定';hb.classList.toggle('armed',LV.hold);
- $$('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lm===state.settings.lvMeter)));
- $('#lv-mode-txt').textContent=on?({manual:'手動露出に切り替えて測っています（いちばん正確な方式）。',report:'端末が報告する自動露出の値で測っています。値がずっと変わらないときは、正しく測れていません。',rel:'このブラウザはカメラの露出の値を教えてくれないため、明るさの絶対値は測れません。画面の中の明暗差だけ表示します。'}[LV.mode]||'')+(LV.modeErr?`（手動露出への切り替えは失敗：${LV.modeErr}）`:''):'カメラを起動すると、この端末で使える測り方が分かります。';}
-function lvStop(){if(LV.timer)clearInterval(LV.timer);LV.timer=null;if(LV.stream)LV.stream.getTracks().forEach(t=>t.stop());LV.stream=LV.track=null;LV.ev=null;LV.last=null;const v=$('#lv');if(v)v.srcObject=null;
- const c=$('#lv-ov');c.getContext('2d').clearRect(0,0,c.width,c.height);lvMsg('「カメラを起動」を押すと、ここに映像が出ます。');$('#lv-ev').textContent='EV —';$('#lv-st').textContent='';lvUI();if(state.exp.src==='live')updateResult();}
+function lvUI(){const on=!!LV.stream,hb=$('#lv-holdbtn'),live=state.exp.src==='live',shot=shotMode(),S=state.settings;
+ $('#acts').classList.toggle('one',!live);hb.hidden=!live;hb.classList.toggle('armed',on&&LV.hold);
+ const [tx,off]=!on?[LV.starting?'起動中…':'カメラを起動',LV.starting]:shot?[SHB?'撮影中…':'測る',SHB]:LV.mode==='rel'?['写真で測る',false]:[LV.hold?'固定を解除':'値を固定',!LV.hold&&LV.ev==null];
+ hb.textContent=tx;hb.disabled=off;hb.classList.toggle('pri',shot&&on&&!SH);$('#lv-startbtn').textContent=on||LV.starting?'カメラを止める':'カメラを起動';
+ $$('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lm===S.lvMeter)));
+ $('#lv-nl').hidden=$('#lv-nh').hidden=shot;$('#lcal-h').textContent=shot?'補正（スマホの癖。「写真」と共通です）':'補正（スマホの癖）';$('#lcal-out').textContent=fmtStops(shot?S.calib:S.lcalib);
+ $('#lv-mode-txt').textContent=on?({manual:'手動露出に切り替えて測っています（いちばん正確な方式）。',report:'端末が報告する自動露出の値で測っています。値がずっと変わらないときは、正しく測れていません。',shot:'このブラウザはカメラの露出の値を教えてくれないため、1枚撮って、写真に残った露出の記録（F値・シャッター速度・ISO）から測っています。映像に合わせて針が動き続けることはありません。',rel:'明るさの絶対値は測れません。画面の中の明暗差だけ表示します。'}[LV.mode]||'')+(LV.modeErr?`（手動露出への切り替えは失敗：${LV.modeErr}）`:''):'カメラを起動すると、この端末で使える測り方が分かります。';
+ shotShow();}
+function lvStop(){LV.seq++;LV.starting=false;SHB=false;if(LV.timer)clearInterval(LV.timer);LV.timer=null;if(LV.stream)LV.stream.getTracks().forEach(t=>t.stop());LV.stream=LV.track=null;LV.ev=null;LV.last=null;const v=$('#lv');if(v)v.srcObject=null;
+ const c=$('#lv-ov');c.getContext('2d').clearRect(0,0,c.width,c.height);shotView(false);lvMsg('カメラは止まっています。',[TO_START]);if(!shotMode()){$('#lv-ev').textContent='EV —';$('#lv-st').textContent='';}lvUI();if(state.exp.src==='live')updateResult();}
+/* 使えなかったときは止まらず「状況」へ移る */
+function lvFail(t){LV.starting=false;LV.want=false;Object.assign(state.exp,{src:'scene',dir:'front',subj:'mid'});touchMain();syncMeter();camNote(t);}
+const gum=v=>navigator.mediaDevices.getUserMedia({video:v,audio:false}),endAll=s=>s.getTracks().forEach(t=>t.stop());
 async function lvStart(){
- lvStop();
- if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lvMsg('このページではカメラを使えません（https のページで開いてください）。');return;}
- lvMsg('カメラを起動しています…');
- const S=state.settings,v={width:{ideal:1280},height:{ideal:720}};if(S.lvDev)v.deviceId={exact:S.lvDev};else v.facingMode={ideal:'environment'};
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:v,audio:false});}
- catch(e){lvMsg(e&&e.name==='NotAllowedError'?'カメラの使用が許可されませんでした。ブラウザのサイト設定でカメラを許可してください。':`カメラを起動できませんでした（${e&&e.name||e}）。`);lvUI();return;}
- if(state.exp.src!=='live'||$('#v-meter').hidden){stream.getTracks().forEach(t=>t.stop());return;}
+ lvStop();LV.want=true;const my=LV.seq,S=state.settings,shot=canShot(),dead=()=>my!==LV.seq;
+ if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lvFail('このページではカメラを使えないので、「状況」に切り替えました（https のページで開いてください）。');return;}
+ LV.starting=true;lvMsg('カメラを起動しています。確認が出たら「許可」を押してください。',[TO_SCENE]);lvUI();updateResult();
+ /* 撮って測る端末では、写真と同じ縦横比の映像にして、タップした所がずれないようにする */
+ const v=shot?{width:{ideal:1920},height:{ideal:1440}}:{width:{ideal:1280},height:{ideal:720}},env={...v,facingMode:{ideal:'environment'}};
+ if(S.lvDev)v.deviceId={exact:S.lvDev};else{v.facingMode={ideal:'environment'};if(shot&&S.lvMain)v.deviceId={ideal:S.lvMain};}
+ let stream;
+ try{try{stream=await gum(v);}catch(e){if(S.lvDev&&e&&(e.name==='OverconstrainedError'||e.name==='NotFoundError')&&!dead())stream=await gum(env);else throw e;}
+  if(shot&&!S.lvDev&&!dead())stream=await mainLens(stream,v,env,dead);}
+ catch(e){if(dead())return;const n=e&&e.name||String(e);
+  lvFail(n==='NotAllowedError'?(isIOS?'カメラが許可されなかったので、「状況」に切り替えました。もう一度試しても確認が出ないときは、アプリを閉じて開き直してください。':'カメラが許可されなかったので、「状況」に切り替えました。使うときは、ブラウザのサイト設定でカメラを許可してください。'):`カメラを起動できなかったので、「状況」に切り替えました（${n}）。`);return;}
+ if(dead()||state.exp.src!=='live'||$('#v-meter').hidden){endAll(stream);if(!dead())LV.starting=false;return;}
  LV.stream=stream;const vid=$('#lv');vid.srcObject=stream;try{await vid.play();}catch(e){}
+ if(dead())return;
  LV.track=stream.getVideoTracks()[0];LV.caps=LV.track.getCapabilities?LV.track.getCapabilities():{};LV.modeErr='';LV.hold=false;LV.ev=null;LV.reps=new Set();LV.ticks=0;
- await lvDevices();LV.mode=lvPick();
+ LV.track.addEventListener('ended',()=>{if(!dead()&&LV.stream===stream){lvStop();lvMsg('カメラが止まりました。',[TO_START,TO_SCENE]);}});
+ await lvDevices();if(dead())return;LV.mode=lvPick();LV.starting=false;
  if(LV.mode==='manual')await lvManualInit();
  else if(Array.isArray(LV.caps.exposureMode)&&LV.caps.exposureMode.includes('continuous')){try{await LV.track.applyConstraints({advanced:[{exposureMode:'continuous'}]});}catch(e){}}
- lvMsg('');LV.timer=setInterval(lvTick,200);lvUI();lvDiag();updateResult();}
+ if(dead())return;
+ lvMsg('');LV.timer=setInterval(lvTick,200);lvUI();lvDiag();updateResult();fitLive();}
+/* iPhoneは初期状態だと複数レンズをまとめた仮想カメラになり、写真を撮るとレンズ同士の合成が入ることがある。
+   メインの1眼（背面カメラ）が見つかれば、そちらに切り替える。 */
+async function mainLens(stream,v,env,dead){let d;
+ try{d=(await navigator.mediaDevices.enumerateDevices()).find(x=>x.kind==='videoinput'&&/^(背面カメラ|back camera)$/i.test((x.label||'').trim()));}catch(e){}
+ const tr=stream.getVideoTracks()[0];if(!d||dead())return stream;
+ if(state.settings.lvMain!==d.deviceId){state.settings.lvMain=d.deviceId;local();}
+ if(tr.label===d.label)return stream;
+ endAll(stream);try{return await gum({width:v.width,height:v.height,deviceId:{exact:d.deviceId}});}catch(e){return await gum(env);}}
 function lvPick(){const c=LV.caps,st=LV.track.getSettings?LV.track.getSettings():{},want=state.settings.lvMode;
  const man=Array.isArray(c.exposureMode)&&c.exposureMode.includes('manual')&&c.exposureTime&&c.exposureTime.max>0,rep=st.exposureTime>0&&st.iso>0;
- if(want==='rel')return 'rel';if(want==='report'&&rep)return 'report';if(want==='manual'&&man)return 'manual';return man?'manual':rep?'report':'rel';}
+ if(want==='rel')return 'rel';if(want==='report'&&rep)return 'report';if(want==='manual'&&man)return 'manual';return man?'manual':rep?'report':canShot()?'shot':'rel';}
+
+/* 撮って測る（iPhone用）。SH が最後に撮った1枚。写真は端末の外へ送らず、アプリの中にも残さない */
+let SH=null,SHB=false;
+const shotEv=()=>{if(!SH||SH.ev0==null)return null;const r=SH[SH.k]||SH.center;return SH.ev0+state.settings.calib+L2(Math.max(r.y,1e-4)/0.18);};
+const shotName=()=>({avg:'平均',center:'中央',spot:'スポット'}[SH&&SH.k]||'中央');
+function shotShow(){const bar=$('#shotbar');bar.hidden=!(SH&&SH.blob&&LV.stream&&!SHB);if(!shotMode())return;const ev=shotEv(),st=$('#lv-st');$('#lv-ev').textContent=ev!=null?'EV'+fmtEv(ev):'EV —';
+ if(SHB){st.textContent='撮影中です。動かさずに待ってください。';return;}
+ if(ev==null){st.textContent=LV.stream?'タップした所か、「測る」で点線の枠の中を測ります。':'';return;}
+ const r=SH[SH.k],x=SH.ex,age=Math.floor((Date.now()-SH.at)/6e4),w=r.hi>0.25?'白飛び気味。もっと明るいかも':r.lo>0.25?'黒つぶれ気味。もっと暗いかも':L2(Math.max(r.y,1e-4)/Math.max(SH.avg.y,1e-4))<-1.5?'暗部は明るめに出やすい':'';
+ st.innerHTML=`${age>=5?`<b>${age}分前の値です。</b>`:`${hm(new Date(SH.at))} ${shotName()}`}<br>${fmtF(x.f)} ${fmtT(x.t)} ISO${Math.round(x.iso)}${w?`<br><span class="warn">${w}</span>`:''}`;}
+const limit=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(Object.assign(new Error('時間切れ'),{name:'TimeoutError'})),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)});});
+async function shotOnce(){const tr=LV.track,c=LV.caps,o={fillLightMode:'off'},a=c.width&&c.width.max,b=c.height&&c.height.max;
+ if(a>0&&b>0){o.imageWidth=Math.min(4032,Math.max(a,b));o.imageHeight=Math.min(3024,Math.min(a,b));}
+ const go1=x=>limit(new ImageCapture(tr).takePhoto(x),10000);
+ try{return await go1(o);}catch(e){if(e&&e.name==='TimeoutError'||tr.readyState==='ended')throw e;await new Promise(r=>setTimeout(r,400));return await go1({});}}
+async function shotRead(blob,k,sp,var_){const ex=parseExif(await blob.arrayBuffer()),img=await loadImg(blob),w=img.naturalWidth,h=img.naturalHeight,gw=160,gh=Math.max(1,Math.round(h/w*gw));
+ const g=document.createElement('canvas');g.width=gw;g.height=gh;const x=g.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,gw,gh);const d=x.getImageData(0,0,gw,gh).data,Y=new Float32Array(gw*gh);
+ for(let i=0,j=0;i<d.length;i+=4,j++)Y[j]=0.2126*LUT[d[i]]+0.7152*LUT[d[i+1]]+0.0722*LUT[d[i+2]];
+ const sc=Math.min(1,1200/Math.max(w,h)),view=document.createElement('canvas');view.width=Math.round(w*sc);view.height=Math.round(h*sc);view.getContext('2d').drawImage(img,0,0,view.width,view.height);URL.revokeObjectURL(img.src);
+ const o={blob,ex,w,h,gw,gh,Y,view,at:Date.now(),k:'center',spot:null,ev0:ex?L2(ex.f*ex.f/ex.t)-L2(ex.iso/100):null};
+ o.avg=regionOf(o,()=>true);o.center=regionOf(o,(a,b)=>a>=gw*.3&&a<gw*.7&&b>=gh*.3&&b<gh*.7);
+ /* 映像と写真の縦横比が違うときは、中央がそろっているとみなして位置を直す */
+ if(k==='spot'&&sp){const par=w/h;let px=sp.x,py=sp.y;if(var_<par)px=.5+(px-.5)*var_/par;else py=.5+(py-.5)*par/var_;shotSpot(o,px,py);}else if(k==='avg')o.k='avg';
+ return o;}
+function shotSpot(o,px,py){const {gw,gh}=o,sx=px*gw,sy=py*gh,r=Math.max(1.5,.05*Math.min(gw,gh));o.spot={x:px,y0:py,...regionOf(o,(a,q)=>(a+.5-sx)**2+(q+.5-sy)**2<=r*r)};o.k='spot';}
+async function shotTake(){if(!LV.track||SHB||!shotMode())return;
+ const my=LV.seq,S=state.settings,vid=$('#lv'),k=S.lvMeter==='spot'&&!LV.spot?'center':S.lvMeter,sp=LV.spot,t0=performance.now();
+ SH=null;SHB=true;LV.shotErr='';shotView(false);lvMsg('');lvUI();updateResult();let o=null;
+ try{const blob=await shotOnce();if(my===LV.seq)o=await shotRead(blob,k,sp,vid.videoWidth/vid.videoHeight||3/4);}catch(e){LV.shotErr=e&&e.name||String(e);}
+ if(my!==LV.seq)return;
+ SHB=false;SH=o;if(o){o.ms=Math.round(performance.now()-t0);const c=$('#shot-th'),x=c.getContext('2d'),q=Math.max(c.width/o.view.width,c.height/o.view.height);x.drawImage(o.view,(c.width-o.view.width*q)/2,(c.height-o.view.height*q)/2,o.view.width*q,o.view.height*q);}
+ if(!o)lvMsg(`撮影できませんでした（${LV.shotErr}）。`,[['data-act="lv-hold"','もう一度測る'],TO_PHOTO,TO_SCENE],true);
+ else if(!o.ex)lvMsg('写真に露出の記録が残っていないので、明るさを測れませんでした。',[['data-act="lv-hold"','もう一度測る'],TO_PHOTO,TO_SCENE],true);
+ lvUI();lvDiag();updateResult();}
+function shotView(on){const c=$('#shot-cv');on=!!(on&&SH);c.hidden=!on;$('#shot-back').hidden=!on;if(!on)return;
+ c.width=SH.view.width;c.height=SH.view.height;const x=c.getContext('2d'),W=c.width,H=c.height,u=W/300;x.drawImage(SH.view,0,0);
+ x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.5*u;x.setLineDash([5*u,4*u]);x.strokeRect(W*.3,H*.3,W*.4,H*.4);x.setLineDash([]);
+ if(SH.k==='spot'){x.lineWidth=3*u;x.strokeStyle='#ff5b3d';x.beginPath();x.arc(SH.spot.x*W,SH.spot.y0*H,.05*Math.min(W,H),0,Math.PI*2);x.stroke();}}
+$('#shot-cv').addEventListener('click',ev=>{if(!SH)return;const c=ev.currentTarget,b=c.getBoundingClientRect(),q=Math.min(b.width/c.width,b.height/c.height),W=c.width*q,H=c.height*q;
+ shotSpot(SH,clamp((ev.clientX-b.left-(b.width-W)/2)/W,0,1),clamp((ev.clientY-b.top-(b.height-H)/2)/H,0,1));state.settings.lvMeter='spot';touchMain();shotView(true);lvUI();updateResult();});
+/* 撮ったままのファイルを共有画面へ渡す。iPhoneでは「画像を保存」で写真アプリに入る */
+async function shotSave(){if(!SH||!SH.blob)return;const d=new Date(SH.at),n=x=>pad(x),name=`film-note_${d.getFullYear()}${n(d.getMonth()+1)}${n(d.getDate())}_${n(d.getHours())}${n(d.getMinutes())}${n(d.getSeconds())}.jpg`,f=new File([SH.blob],name,{type:'image/jpeg'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){if(e&&e.name==='AbortError')return;toast('共有画面を開けませんでした。もう一度押してください');return;}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
 async function lvManualInit(){const c=LV.caps;LV.isoMin=c.iso&&c.iso.min>0?c.iso.min:100;LV.isoMax=c.iso&&c.iso.max>0?c.iso.max:LV.isoMin;
  LV.tMin=Math.max(c.exposureTime.min||0,0.1)*1e-4;LV.tMax=Math.max(LV.tMin,Math.min(c.exposureTime.max*1e-4,1/15));LV.t=clamp(1/125,LV.tMin,LV.tMax);LV.iso=LV.isoMin;await lvApply();}
 async function lvApply(){const c=LV.caps,u=snap(LV.t*1e4,c.exposureTime),ad={exposureMode:'manual',exposureTime:u};LV.t=u*1e-4;if(c.iso){LV.iso=snap(LV.iso,c.iso);ad.iso=LV.iso;}
@@ -741,17 +895,18 @@ async function lvApply(){const c=LV.caps,u=snap(LV.t*1e4,c.exposureTime),ad={exp
 async function lvDevices(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
  $('#lv-dev').innerHTML='<option value="">自動（背面）</option>'+ds.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'カメラ'+(i+1))}</option>`).join('');$('#lv-dev').value=ds.some(d=>d.deviceId===state.settings.lvDev)?state.settings.lvDev:'';}catch(e){}}
 function lvDiag(){const md=navigator.mediaDevices,sc=md&&md.getSupportedConstraints?md.getSupportedConstraints():{},st=LV.track&&LV.track.getSettings?LV.track.getSettings():{},K=['exposureMode','exposureTime','iso','exposureCompensation','width','height','frameRate'],pick=o=>Object.fromEntries(K.filter(k=>o&&k in o).map(k=>[k,o[k]]));
- $('#lv-diag').textContent=JSON.stringify({ブラウザ:navigator.userAgent,方式:LV.mode,手動露出の失敗:LV.modeErr||null,カメラ:LV.track?LV.track.label:null,対応する制約:pick(sc),能力:pick(LV.caps),現在の設定:pick(st)},null,1);}
+ $('#lv-diag').textContent=JSON.stringify({アプリの版:document.documentElement.dataset.app,ブラウザ:navigator.userAgent,画面:`${innerWidth}×${innerHeight}（${r1(devicePixelRatio*10)/10}倍）${navigator.standalone||matchMedia('(display-mode: standalone)').matches?'・ホーム画面から':''}`,方式:LV.mode,手動露出の失敗:LV.modeErr||null,撮影の機能:canShot()?'あり':'なし・使わない',最後の写真:SH?{大きさ:SH.w+'×'+SH.h,容量MB:r1(SH.blob.size/1e6),かかった秒:r1(SH.ms/1000),露出の記録:SH.ex?{F:SH.ex.f,秒:SH.ex.t,ISO:SH.ex.iso}:'なし'}:LV.shotErr?'失敗：'+LV.shotErr:null,カメラ:LV.track?LV.track.label:null,対応する制約:pick(sc),能力:pick(LV.caps),現在の設定:pick(st)},null,1);}
 function lvOverlay(){const c=$('#lv-ov'),b=c.getBoundingClientRect();if(!b.width)return;const dpr=Math.min(2,devicePixelRatio||1),W=b.width,H=b.height;
  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
  const x=c.getContext('2d'),m=state.settings.lvMeter;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.lineWidth=1.5;x.strokeStyle='rgba(255,255,255,.85)';
  if(m==='center'){x.setLineDash([5,4]);x.strokeRect(W*.3,H*.3,W*.4,H*.4);x.setLineDash([]);}
  if(m==='spot'){if(LV.spot){x.lineWidth=3;x.strokeStyle='#ff5b3d';x.beginPath();x.arc(LV.spot.x*W,LV.spot.y*H,Math.max(10,.05*Math.min(W,H)),0,Math.PI*2);x.stroke();}
-  else{x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-30,W,30);x.fillStyle='#fff';x.font='14px sans-serif';x.textAlign='center';x.fillText('測りたい所をタップ',W/2,H-10);}}
+  else{x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-30,W,30);x.fillStyle='#fff';x.font='14px sans-serif';x.textAlign='center';x.fillText('測りたい所をタップ',W/2,H-10,W-8);}}
  if(LV.hold){x.fillStyle='#ff5b3d';x.font='600 15px sans-serif';x.textAlign='left';x.fillText('固定中',10,22);}}
 function lvTick(){
  const vid=$('#lv');if(!LV.track||!vid.videoWidth)return;LV.ticks++;
- const box=$('#lv-box'),ar=vid.videoWidth/vid.videoHeight;if(box.dataset.ar!==String(ar)){box.dataset.ar=String(ar);box.style.aspectRatio=vid.videoWidth+'/'+vid.videoHeight;box.style.maxWidth=`calc(46vh * ${ar.toFixed(4)})`;}
+ const box=$('#lv-box'),ar=vid.videoWidth/vid.videoHeight;if(box.dataset.ar!==String(ar)){box.dataset.ar=String(ar);fitLive();}
+ if(LV.mode==='shot'){lvOverlay();if(LV.ticks%10===1)lvDiag();return;}
  const gw=96,gh=Math.max(1,Math.round(gw/ar));if(lvC.width!==gw||lvC.height!==gh||!lvY){lvC.width=gw;lvC.height=gh;lvY=new Float32Array(gw*gh);}
  lvX.drawImage(vid,0,0,gw,gh);const d=lvX.getImageData(0,0,gw,gh).data;for(let i=0,j=0;i<d.length;i+=4,j++)lvY[j]=0.2126*LUT[d[i]]+0.7152*LUT[d[i+1]]+0.0722*LUT[d[i+2]];
  const reg=fn=>{let s=0,c=0,hi=0,lo=0;for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){if(!fn(x,y))continue;const v=lvY[y*gw+x];s+=v;c++;if(v>0.9)hi++;if(v<0.004)lo++;}return c?{y:s/c,hi:hi/c,lo:lo/c}:{y:0.18,hi:0,lo:0}};
@@ -775,38 +930,49 @@ function lvTick(){
  }else st=m==='avg'||(m==='spot'&&!LV.spot)?'明暗差のみ（平均が基準）':`${m==='center'?'中央':'スポット'}は平均より${fmtStops(L2(Math.max(r.y,1e-4)/Math.max(avg.y,1e-4)))}`;
  if(ev!=null&&isFinite(ev))LV.ev=LV.ev==null||Math.abs(ev-LV.ev)>1.5?ev:LV.ev+0.35*(ev-LV.ev);
  $('#lv-ev').textContent=LV.ev!=null?'EV'+fmtEv(LV.ev):(LV.mode==='rel'?'EV 測定不可':'EV —');$('#lv-st').textContent=st+(warn?'。'+warn:'');
- if(state.exp.src==='live'&&LV.ev!=null&&(LV.last==null||Math.abs(LV.ev-LV.last)>0.03)){LV.last=LV.ev;updateResult();}}
-$('#lv-ov').addEventListener('click',ev=>{if(!LV.stream)return;const b=ev.currentTarget.getBoundingClientRect();LV.spot={x:(ev.clientX-b.left)/b.width,y:(ev.clientY-b.top)/b.height};state.settings.lvMeter='spot';LV.ev=null;touchMain();lvUI();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)lvStop();else if(state.exp.src==='live'&&!$('#v-meter').hidden)lvStart();});
+ if(state.exp.src==='live'&&LV.ev!=null&&(LV.last==null||Math.abs(LV.ev-LV.last)>0.03)){LV.last=LV.ev;updateResult();}
+ if(LV.ev!=null&&$('#lv-holdbtn').disabled)lvUI();}
+$('#lv-ov').addEventListener('click',ev=>{if(!LV.stream)return;const b=ev.currentTarget.getBoundingClientRect();LV.spot={x:(ev.clientX-b.left)/b.width,y:(ev.clientY-b.top)/b.height};state.settings.lvMeter='spot';LV.ev=null;touchMain();lvUI();if(LV.mode==='shot')shotTake();});
+document.addEventListener('visibilitychange',onVisible);
 
 const mv=$('#v-meter');
 mv.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-src],[data-scene],[data-lm],[data-dir],[data-subj],tr[data-fi]');if(!b)return;const e=state.exp,cam=camById(e.camId),A=b.dataset.act,S=state.settings;
  if(A&&A.startsWith('h-')){nowHintAct(A);return;}
  if(b.dataset.dir||b.dataset.subj){if(b.dataset.dir)e.dir=b.dataset.dir;else e.subj=b.dataset.subj;touchMain();renderAdj();updateResult();return;}
- if(b.dataset.lm){S.lvMeter=b.dataset.lm;LV.ev=null;touchMain();lvUI();return;}
- if(A==='lv-start'){LV.stream?lvStop():lvStart();return;}
- if(A==='lv-hold'){LV.hold=!LV.hold;if(LV.hold&&LV.ev!=null){e.liveEv=LV.ev;touchMain();}lvUI();updateResult();return;}
- if(A==='lcal-'||A==='lcal+'){S.lcalib=clamp(Math.round(S.lcalib*3+(A==='lcal+'?1:-1))/3,-3,3);$('#lcal-out').textContent=fmtStops(S.lcalib);LV.ev=null;touchMain();return;}
+ if(b.dataset.lm){S.lvMeter=b.dataset.lm;LV.ev=null;if(shotMode()&&SH&&SH[S.lvMeter]){SH.k=S.lvMeter;if(!$('#shot-cv').hidden)shotView(true);updateResult();}touchMain();lvUI();return;}
+ if(A==='lv-start'){if(LV.stream||LV.starting){LV.want=false;lvStop();}else lvStart();return;}
+ if(A==='lv-hold'){
+  if(!LV.stream){if(!LV.starting)lvStart();return;}
+  if(shotMode()){shotTake();return;}
+  if(LV.mode==='rel'){lvStop();e.src='photo';e.subj='mid';touchMain();syncMeter();return;}
+  /* まだ測れていないときに押しても、前に固定した値を出さない */
+  if(!LV.hold&&LV.ev==null)return;
+  LV.hold=!LV.hold;if(LV.hold){e.liveEv=LV.ev;LV.kept=true;touchMain();}lvUI();updateResult();return;}
+ if(A==='shot-save'){shotSave();return;}
+ if(A==='shot-view'||A==='shot-back'){shotView(A==='shot-view');return;}
+ if(A==='quick'){e.t=cam.speeds[+b.dataset.qt];touchMain();syncMeter();return;}
+ if(A==='lcal-'||A==='lcal+'){const ck=shotMode()?'calib':'lcalib';S[ck]=clamp(Math.round(S[ck]*3+(A==='lcal+'?1:-1))/3,-3,3);LV.ev=null;touchMain();lvUI();if(shotMode()){$('#cal-out').textContent=fmtStops(S.calib);updateResult();}return;}
  if(A==='lv-copy'){copyText($('#lv-diag').textContent);return;}
- if(b.dataset.src){e.src=b.dataset.src;e.dir='front';e.subj='mid';if(e.src==='live'){if(!LV.stream)lvStart();}else lvStop();}
- else if(b.dataset.scene){e.src='scene';e.scene=b.dataset.scene;}
+ if(b.dataset.src){e.src=b.dataset.src;e.dir='front';e.subj='mid';if(e.src==='live'){if(!LV.stream&&!LV.starting)lvStart();}else lvStop();}
+ else if(b.dataset.scene){camNote('');e.src='scene';e.scene=b.dataset.scene;}
  else if(b.dataset.fi!=null){e.f=cam.fs[+b.dataset.fi];e.t=cam.speeds[+b.dataset.ti];if(A==='pick')toast('設定しました');}
  else if(A==='f-'||A==='f+')e.f=cam.fs[clamp(idxNear(cam.fs,e.f)+(A==='f+'?1:-1),0,cam.fs.length-1)];
  else if(A==='t-'||A==='t+')e.t=cam.speeds[clamp(idxNear(cam.speeds,e.t)+(A==='t+'?1:-1),0,cam.speeds.length-1)];
  else if(A==='ev-'||A==='ev+'){e.manualEv=Math.round(e.manualEv*3+(A==='ev+'?1:-1))/3;e.src='ev';}
  else if(A==='dc'){const f=parseFloat($('#dc-f').value),t=parseT($('#dc-t').value),iso=parseFloat($('#dc-iso').value);if(!(f>0&&t>0&&iso>0)){toast('F値・シャッター・ISOを確かめてください');return;}e.manualEv=L2(f*f/t)-L2(iso/100);e.src='ev';toast(`EV${fmtEv(e.manualEv)}をセットしました`);}
  else if(A==='cal-'||A==='cal+'){state.settings.calib=clamp(Math.round(state.settings.calib*3+(A==='cal+'?1:-1))/3,-3,3);phRead();}
- else if(A==='useph'){const r=ph&&ph[b.dataset.k],ev0=phEv0();if(!r||ev0==null)return;e.photoRaw=ev0+L2(Math.max(r.y,1e-4)/0.18);e.photoLabel='写真（'+{avg:'全体の平均',center:'中央部',spot:'タップした点'}[b.dataset.k]+'）';e.src='photo';toast('露出計にセットしました');window.scrollTo({top:0,behavior:'smooth'});}
+ else if(A==='useph'){if(usePhoto(b.dataset.k))window.scrollTo({top:0,behavior:'smooth'});return;}
  else if(A==='logshot'){if(!state.active)return;const base=baseEv();addFrame({f:e.f,t:e.t,ev:base==null?null:r1(base),note:srcLabel()+(adjStop()?'・'+adjName():'')});return;}
  else return;
  touchMain();syncMeter();});
 mv.addEventListener('input',ev=>{const t=ev.target,e=state.exp;
  if(t.id==='lv-n'){const n=parseFloat(t.value);if(n>0){state.settings.lvN=n;LV.ev=null;touchMain();}return;}
- if(t.id==='m-comp'){e.comp=+t.value/3;$('#comp-out').textContent=fmtStops(e.comp);updateResult();touchMain();}
- else if(t.id==='m-iso'&&+t.value>0){e.iso=+t.value;updateResult();touchMain();}});
+ if(t.id==='m-comp'){e.comp=+t.value/3;$('#comp-out').textContent=fmtStops(e.comp);updateResult();filmSum();touchMain();}
+ else if(t.id==='m-iso'&&+t.value>0){e.iso=+t.value;updateResult();filmSum();touchMain();}});
 mv.addEventListener('change',ev=>{const t=ev.target,e=state.exp,cam=camById(e.camId);
+ if(t.id==='lv-auto'){state.settings.autoLive=t.checked;touchMain();return;}
  if(t.id==='ph-in'){const f=t.files&&t.files[0];if(f)onPhoto(f);t.value='';return;}
- if(t.id==='lv-dev'||t.id==='lv-mode'){state.settings[t.id==='lv-dev'?'lvDev':'lvMode']=t.value;touchMain();if(LV.stream)lvStart();return;}
+ if(t.id==='lv-dev'||t.id==='lv-mode'){state.settings[t.id==='lv-dev'?'lvDev':'lvMode']=t.value;touchMain();if(LV.stream||LV.starting)lvStart();return;}
  if(t.id==='m-f')e.f=cam.fs[+t.value];else if(t.id==='m-t')e.t=cam.speeds[+t.value];else if(t.id==='m-type')e.type=t.value;else if(t.id==='m-filt')e.filt=FILTS[+t.value][1];else if(t.id==='m-cam'){e.camId=t.value;fixFT();}else return;
  touchMain();syncMeter();});
 
@@ -967,7 +1133,7 @@ function renderNowHint(){const el=$('#m-hint');if(!el)return;const n=nowCats(),k
  el.innerHTML=`<p class="ctl-h">いまのヒント（${esc(n.why)}）</p>${t.h?`<h3>${esc(t.h)}</h3>`:''}<p>${esc(t.t)}</p><div class="row"><button class="btn sm" data-act="h-next">別のヒント</button><button class="btn sm" data-act="h-pin">お題にする</button><button class="btn sm" data-act="h-all">一覧</button></div>`;}
 function nowHintAct(A){const t=nh.list[nh.i%nh.list.length];if(A==='h-next'){nh.i++;renderNowHint();}
  else if(A==='h-pin'){setTopic(t);toast('お題にしました。上の帯に出ます');}
- else if(A==='h-all'){state.settings.hintCat=t.c;touchMain();addEventListener('hashchange',()=>{const d=$('#tip-list');if(d)d.scrollIntoView({block:'start'});},{once:true});location.hash='hint';}}
+ else if(A==='h-all'){state.settings.hintCat=t.c;touchMain();go('hint');const d=$('#tip-list');if(d)d.scrollIntoView({block:'start'});}}
 
 /* ヒントの画面 */
 function renderHint(){const v=$('#v-hint'),t=topicNow(),S=state.settings,cur=catOf(S.hintCat),list=tipsIn(cur[0]),sc=cur[3]&&SCENES.find(x=>x.id===cur[3]),draft=$('#my-t')?$('#my-t').value:'',dc=$('#my-c')?$('#my-c').value:'';
@@ -1003,14 +1169,14 @@ hvw.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-ca
  else if(A==='draw'){drawTopic();}
  else if(A==='undraw'){state.topic=null;topicOpen=false;touchMain();renderTopic();renderHint();}
  else if(A==='pin'){const y=scrollY;setTopic(tipsIn(S.hintCat)[+b.dataset.i]);scrollTo(0,y);toast('お題にしました。上の帯に出ます');}
- else if(A==='to-scene'){lvStop();Object.assign(e,{src:'scene',scene:b.dataset.s,dir:'front',subj:'mid'});touchMain();syncMeter();location.hash='meter';scrollTo(0,0);}
- else if(A==='to-fog'){Object.assign(e,{src:'live',dir:'front',subj:'fog'});touchMain();syncMeter();location.hash='meter';scrollTo(0,0);}
+ else if(A==='to-scene'){lvStop();Object.assign(e,{src:'scene',scene:b.dataset.s,dir:'front',subj:'mid'});touchMain();syncMeter();go('meter');}
+ else if(A==='to-fog'){Object.assign(e,{src:'live',dir:'front',subj:'fog'});touchMain();syncMeter();go('meter');if(!LV.stream&&!LV.starting)lvStart();}
  else if(A==='my-del')arm(b,()=>{state.myTips=state.myTips.filter(x=>x.id!==b.dataset.id);touchMain();renderHint();toast('削除しました');},'本当に削除');});
 hvw.addEventListener('submit',ev=>{ev.preventDefault();const t=$('#my-t').value.trim(),c=$('#my-c').value;if(!t){toast('気づいたことを書いてください');$('#my-t').focus();return;}
  state.myTips.unshift({id:newId(),c,t,at:Date.now()});state.settings.hintCat=c;touchMain();$('#my-t').value='';renderHint();toast(`「${catOf(c)[1]}」に足しました`);});
 /* 1分ごとに太陽の位置を直し、日付が変わったらお題を外す */
 setInterval(()=>{if(document.hidden)return;if(state.topic&&!topicNow()){state.topic=null;touchMain();renderTopic();if(!$('#v-hint').hidden&&document.activeElement!==$('#my-t'))renderHint();}
- if(!$('#v-tools').hidden)updateSun();if(!$('#v-meter').hidden){sunHint();if(!$('#adj-box').contains(document.activeElement))renderAdj();}},60000);
+ if(!$('#v-tools').hidden)updateSun();if(!$('#v-meter').hidden){sunHint();shotShow();if(!$('#adj-box').contains(document.activeElement))renderAdj();}},60000);
 
 /* ---------- 履歴・設定 ---------- */
 function rollText(r){return [`${r.film}（ISO${r.shoot}で撮影${r.shoot!==r.iso?`、箱はISO${r.iso}`:''}）`,`カメラ：${r.camName||''}`,`期間：${dstr(r.loadedAt)}〜${dstr(r.finishedAt)}`,`状態：${STATUS[r.status]||''}${r.lab?'／'+r.lab:''}`,...(r.plot?['台本：'+plotLine(r.plot)]:[]),'','番号\t日時\t絞り\tシャッター\tメモ\tねらい\t結果\t撮影地',...r.frames.map(f=>[f.n,tstr(f.at),f.f?fmtF(f.f):'',f.t?fmtT(f.t):'',f.note||'',aimName(f.aim),RES[f.res]||'',f.lat!=null?f.lat+','+f.lon:''].join('\t'))].join('\n');}
@@ -1056,14 +1222,28 @@ document.addEventListener('change',ev=>{const t=ev.target;if(!t.classList.contai
 
 /* ---------- 画面切り替え ---------- */
 const VIEWS=['roll','meter','hint','tools','history'];
-function show(v){if(!VIEWS.includes(v))v='roll';for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;for(const b of $$('.tabs button'))b.setAttribute('aria-current',b.dataset.v===v?'page':'false');
+let curView='';
+function show(v){if(!VIEWS.includes(v))v='meter';curView=v;for(const s of $$('.view'))s.hidden=s.id!=='v-'+v;for(const b of $$('.tabs button'))b.setAttribute('aria-current',b.dataset.v===v?'page':'false');
  if(v==='history')renderHistory();if(v==='hint')renderHint();if(v==='tools'){updateSun();renderChecks();}
- if(v==='meter'){requestAnimationFrame(phDraw);sunHint();renderAdj();renderNowHint();if(state.exp.src==='live'&&!LV.stream)lvStart();}else if(LV.stream)lvStop();}
-$('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;if(location.hash==='#'+b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v;window.scrollTo(0,0);});
-addEventListener('hashchange',()=>show(location.hash.slice(1)));
+ if(v==='meter'){requestAnimationFrame(phDraw);sunHint();renderAdj();renderNowHint();fitLive();if(camAuto()&&!LV.stream&&!LV.starting)lvStart();}else if(LV.stream||LV.starting)lvStop();}
+/* 画面はその場で切り替え、カメラもタップの中で始める（iPhoneは、タップから始めた方が許可を聞かれにくい）。
+   iPhoneのホーム画面版ではURLを変えない（古いiOSで、URLが変わるたびに許可が取り消された）。 */
+function go(v){show(v);if(navigator.standalone!==true&&location.hash!=='#'+v)location.hash=v;scrollTo(0,0);}
+$('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-v]');if(b)go(b.dataset.v);});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==curView)show(v);});
+/* 開いたとき。前にどの画面で閉じても露出画面から始める */
+function launch(first){const S=state.settings,e=state.exp;
+ if(S.autoLive){if(e.src!=='live')Object.assign(e,{src:'live',dir:'front'});e.subj='mid';LV.want=true;}else if(first)LV.want=false;
+ syncMeter();if(first){if(navigator.standalone!==true)history.replaceState(null,'','#meter');show('meter');}else go('meter');}
+/* 隠れたらカメラを止める。5分以上たって戻ったら、開き直したのと同じに扱う（書きかけがあるときは動かさない） */
+let hidAt=0;
+const drafting=()=>['#nn','#my-t','#bk-in'].some(q=>$(q)&&$(q).value.trim())||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+function onVisible(){if(document.hidden){hidAt=Date.now();lvStop();return;}
+ if(hidAt&&Date.now()-hidAt>=3e5&&!drafting()){launch(false);return;}
+ if(camAuto()&&!$('#v-meter').hidden)lvStart();else shotShow();}
 function renderAll(){renderHeader();renderTopic();if(!$('#v-hint').hidden)renderHint();renderRoll();syncMeter();initTools();updateDof();updateSun();renderChecks();if(!$('#v-history').hidden)renderHistory();}
 
-renderAll();show(location.hash.slice(1));
+renderAll();launch(true);
 /* 通信なしで開くための控えと、新しい版の案内 */
 if('serviceWorker' in navigator&&window.isSecureContext){let asked=false;
  const offer=w=>{const u=$('#upd');u.hidden=false;$('#upd-go').onclick=()=>{asked=true;$('#upd-go').textContent='更新しています…';w.postMessage('skip');};};
