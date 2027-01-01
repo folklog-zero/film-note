@@ -2,7 +2,7 @@
 // 開くときは端末の控えをすぐ出す。新しい版が置かれていたら裏で取り込み、画面に「更新する」を出す。
 // ファイルを直して公開するときは、下の数字と、index.html の先頭にある data-app の数字を、同じ数に1つずつ上げる。
 // 数が食い違っている間は取り込まないので、片方だけアップロードしても古い版のまま動き続ける。
-const VERSION = 3;
+const VERSION = 4;
 const PREFIX = 'film-note-v';
 const CACHE = PREFIX + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];

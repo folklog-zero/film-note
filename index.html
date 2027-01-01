@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-app="3">
+<html lang="ja" data-app="4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -279,6 +279,21 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 @media(max-width:899px){.res{padding:12px 16px}}
 @media(min-width:900px){.meter{gap:28px}.mcol{gap:14px}.ctl{display:grid;gap:18px}.o-low,.o-pick{margin-top:0}.lvgrid .live{margin:0}}
 @media(max-height:745px) and (max-width:899px){.gauge svg{max-height:78px}.acts .btn{min-height:48px}.o-src .seg button{min-height:38px}.lvside{gap:6px}.lvside .seg button{min-height:36px}#quick{padding:2px 8px;font-size:13px}#quick b{font-size:17px}#shotbar .btn{min-height:38px}#shot-thb canvas{width:26px;height:35px}.lvside b#lv-ev{font-size:26px}.gauge .verdict{font-size:22px}#v-meter .band{padding-top:8px}.top{padding-top:8px;padding-bottom:3px}.meter{gap:8px}}
+/* 絞りごとのシャッター速度を自動で出す */
+.g-adj{left:12px;right:auto;top:26px;text-align:left;font-size:12px}
+#auto-btn{position:absolute;top:6px;right:8px;z-index:1;min-height:38px;padding:0 9px;font-size:13px}
+.a-cells{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin-top:6px}
+.a-cells button{appearance:none;border:1px solid var(--chrome);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;min-height:60px;padding:4px 2px 3px;display:grid;align-content:center;justify-items:center;line-height:1.2;cursor:pointer;font-variant-numeric:tabular-nums}
+.a-cells span{font-size:14px;color:var(--mute)}.a-cells b{font-size:19px;font-weight:600}.a-cells i{font-style:normal;font-size:11px;min-height:13px;color:var(--mute)}
+.a-cells button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}.a-cells button[aria-pressed=true] :is(span,i){color:inherit;opacity:.85}
+.a-cells .na b{color:var(--mute);font-weight:400}
+.gauge.auto #dial,.gauge.auto .ft,.gauge:not(.auto) .a-cells{display:none}
+.gauge.auto .verdict{min-height:38px;margin:0;padding:0 100px 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(17px,5.2vw,21px);line-height:1.1;white-space:nowrap}
+.gauge.auto .verdict .num{margin:0;font-size:12px}.gauge.auto.lv3 .verdict .num{color:var(--red);font-size:14px}
+.gauge.auto.wait .verdict{font-size:16px}
+.a-cells.n5 b{font-size:clamp(13.5px,3.9vw,16px)}
+@media(min-width:900px){.gauge{position:relative;top:0}}
+@media(max-height:745px) and (max-width:899px){.a-cells button{min-height:52px}.a-cells b{font-size:17px}.a-cells.n5 b{font-size:clamp(13.5px,3.9vw,15px)}}
 </style>
 </head>
 <body>
@@ -292,7 +307,8 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 <section class="view" id="v-meter" hidden><div class="band">
  <div class="meter" id="meter">
   <div class="mcol">
-   <div class="gauge" id="gauge"><span class="g-iso" id="g-iso"></span><span class="g-adj" id="g-adj"></span><div id="dial"></div><p class="verdict" id="v-main" aria-live="polite"></p>
+   <div class="gauge" id="gauge"><span class="g-iso" id="g-iso"></span><span class="g-adj" id="g-adj"></span><button class="btn" data-act="auto-t" id="auto-btn"></button><div id="dial"></div><p class="verdict" id="v-main" aria-live="polite"></p>
+    <div class="a-cells" id="a-cells" role="group" aria-label="絞りごとのシャッター速度"></div>
     <div class="ft">
     <div><p class="ctl-h">絞り</p><div class="step"><button class="btn" data-act="f-" aria-label="開ける">‹</button><select id="m-f" aria-label="絞り"></select><button class="btn" data-act="f+" aria-label="絞る">›</button></div></div>
     <div><p class="ctl-h">シャッター速度</p><div class="step"><button class="btn" data-act="t-" aria-label="遅くする">‹</button><select id="m-t" aria-label="シャッター速度"></select><button class="btn" data-act="t+" aria-label="速くする">›</button></div></div>
@@ -542,7 +558,7 @@ const PLACES={here:['現在地',null,null],sapporo:['札幌',43.06,141.35],senda
 const CHECKS=[['装填するとき',[['c1','直射日光を避けて装填した（日陰か、体の影で）'],['c12','巻き取りスプールが外れる型なので、座って、落としても見つかる所で','kiev4'],['c2','フィルムの感度をこのアプリと揃えた'],['c3','巻き上げると巻き戻しノブが回る（フィルムが送られている印）。回らないときは、たるみか装填の失敗を疑う'],['c4','空送りして1枚目まで進め、カウンターを合わせた']]],['撮るとき',[['c5','レンズキャップを外した（レンジファインダーはファインダーをのぞいても気づけません）'],['c6','キエフは巻き上げてからシャッター速度を変える（取扱説明書の推奨）'],['c7','二重像を重ねてピントを合わせた'],['c8','キエフでストロボを使うならシャッターは1/25以下']]],['寒い日',[['c13','使わない間は、カメラをコートの内側に入れる'],['c14','巻き上げも巻き戻しも、ゆっくり一定に（冷えたフィルムは切れやすく、静電気の跡も出る）'],['c15','暖かい所へ入る前に、外で袋に入れて口を閉じる。常温に戻るまで開けない'],['c16','冷えきった直後の数コマは、いちばん速い速度と遅い速度を避ける（念のため）'],['c17','電池を使う機材は、予備の電池を体に近いポケットへ']]],['撮り終えたら',[['c9','巻き上げが固くなったら無理に巻かない'],['c18','巻き戻しノブを引き上げ、底のボタンを奥まで押し込んだまま、矢印の向きにゆっくり回す。途中で指を離さない（キエフ4）','kiev4'],['c19','底の鍵を赤い点に合わせてから、矢印の向きにゆっくり巻き戻す（キエフ4M）','kiev4m'],['c10','手応えがふっと軽くなり、最後まで巻き戻してから裏蓋を開ける'],['c11','増感・減感したなら、現像に出すときに伝える']]]];
 const DIST=[1,1.5,2,3,5,10],DFS=[1.4,2,2.8,4,5.6,8,11,16,22];
 
-const fresh=()=>({v:1,mainAt:0,settings:{calib:0,place:'tokyo',lat:35.68,lon:139.77,dfl:50,df:5.6,ds:3,hereLat:null,hereLon:null,hereAcc:null,hereAt:0,lvN:1.5,lvNmig:1,hintCat:'foot',seen:[],lcalib:0,lvMeter:'center',lvMode:'auto',lvDev:'',lvMain:'',autoLive:true,geoFrames:false},cameras:plain(DEF_CAMS),active:null,checks:{},myTips:[],topic:null,aim:null,
+const fresh=()=>({v:1,mainAt:0,settings:{calib:0,place:'tokyo',lat:35.68,lon:139.77,dfl:50,df:5.6,ds:3,hereLat:null,hereLon:null,hereAcc:null,hereAt:0,lvN:1.5,lvNmig:1,hintCat:'foot',seen:[],lcalib:0,lvMeter:'center',lvMode:'auto',lvDev:'',lvMain:'',autoLive:true,autoT:true,geoFrames:false},cameras:plain(DEF_CAMS),active:null,checks:{},myTips:[],topic:null,aim:null,
  exp:{src:'scene',scene:'sun',manualEv:12,photoRaw:null,photoLabel:'',liveEv:null,iso:200,type:'cn',comp:0,filt:0,camId:'kiev4m',f:16,t:1/250,dir:'front',subj:'mid'},rolls:{}});
 let state=fresh();
 /* 前の版の記録や書き出したファイルを、足りない項目を補って受け取る */
@@ -666,13 +682,15 @@ function drawDial(){const ty=state.exp.type;if(dialType===ty)return;dialType=ty;
  s+=`<text class="side" x="10" y="202">アンダー</text><text class="side" x="310" y="202" text-anchor="end">オーバー</text><g id="needle"><line class="nd" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-8}"/><circle class="pv" cx="${cx}" cy="${cy}" r="9"/></g>`;
  $('#dial').innerHTML=`<svg viewBox="0 0 320 208" role="img" aria-label="露出のずれを示すメーター。濃い帯がちょうどいい範囲">${s}</svg>`;}
 function updateResult(){
- const e=state.exp,cam=camById(e.camId),base=baseEv(),g=$('#gauge'),sg=$('#v-sugg'),eq=$('#eq');
- if(base==null||!isFinite(base)){g.className='gauge';$('#needle').style.transform='rotate(0deg)';const wt=waitText();$('#v-main').textContent=wt[0];$('#v-sub').textContent=wt[1];quick(null);$('#v-ev').textContent='';sg.innerHTML='';eq.innerHTML='';gInfo();return;}
- const adjS=adjStop(),tgt=base+L2(e.iso/100)-e.comp-e.filt-adjS,set=L2(e.f*e.f/e.t),d=tgt-set,j=judge(d,e.type),k=2**tgt;
- g.className='gauge lv'+j.lv;gInfo();$('#needle').style.transform=`rotate(${(clamp(d,-3.4,3.4)/3*62).toFixed(2)}deg)`;
+ const e=state.exp,cam=camById(e.camId),base=baseEv(),g=$('#gauge'),sg=$('#v-sugg'),eq=$('#eq'),auto=state.settings.autoT,gc='gauge'+(auto?' auto':'');
+ if(base==null||!isFinite(base)){g.className=gc+' wait';autoCells(cam,null);$('#needle').style.transform='rotate(0deg)';const wt=waitText();$('#v-main').textContent=wt[0];$('#v-sub').textContent=wt[1];quick(null);$('#v-ev').textContent='';sg.innerHTML='';eq.innerHTML='';gInfo();return;}
+ const adjS=adjStop(),tgt=base+L2(e.iso/100)-e.comp-e.filt-adjS,k=2**tgt;if(auto)e.t=cam.speeds[tiFor(cam,cam.fs.indexOf(e.f),e.f*e.f/k)];
+ const set=L2(e.f*e.f/e.t),d=tgt-set,j=judge(d,e.type);
+ g.className=gc+' lv'+j.lv;gInfo();$('#needle').style.transform=`rotate(${(clamp(d,-3.4,3.4)/3*62).toFixed(2)}deg)`;
  $('#v-main').innerHTML=`${j.t}<span class="num">${fmtStops(d)}</span>`;
  const hand=e.t>1.01/cam.focal;
  $('#v-sub').textContent=j.s+(hand?` なお${fmtT(e.t)}は手ブレしやすい速さです（${cam.focal}mmなら1/${cam.focal}より速いと安心）。`:'');
+ if(auto)autoText(cam,k,d,hand);
  const adj=[];if(adjS)adj.push(adjName()+adjTxt(adjS));if(e.comp)adj.push('補正'+fmtStops(e.comp));if(e.filt)adj.push('フィルター'+fmtStops(e.filt));
  $('#v-ev').textContent=`${srcLabel()}：EV${fmtEv(base)}（ISO100基準）。ISO${e.iso}${adj.length?'・'+adj.join('・'):''}で必要な露出はEV${fmtEv(tgt)}、いまの設定はEV${fmtEv(set)}。`;
  const sp=cam.speeds,fs=cam.fs,slow=Math.max(...sp),fast=Math.min(...sp),fMin=Math.min(...fs),fMax=Math.max(...fs),tip=x=>Math.abs(x)>0.17?`（${fmtStops(x)}）`:'',items=[];
@@ -681,16 +699,35 @@ function updateResult(){
  else if(tA<fast/1.12)items.push(`<b>${fmtF(e.f)}のままなら</b>最高速の${fmtT(fast)}でも${fmtAbs(L2(fast/tA))}明るすぎます。絞るか、NDフィルターを。`);
  else{const tN=sp[idxNear(sp,tA)];items.push(`<b>${fmtF(e.f)}のままなら</b><span class="num">${fmtT(tN)}</span>${tip(L2(tN/tA))}`);}
  const fA=Math.sqrt(e.t*k);
- if(fA>fMax*1.06)items.push(`<b>${fmtT(e.t)}のままなら</b>最小絞りの${fmtF(fMax)}でも${fmtAbs(2*L2(fA/fMax))}明るすぎます。`);
+ if(auto){if(!tooSlow(cam,tA)&&!tooFast(cam,tA))items.length=0;}else if(fA>fMax*1.06)items.push(`<b>${fmtT(e.t)}のままなら</b>最小絞りの${fmtF(fMax)}でも${fmtAbs(2*L2(fA/fMax))}明るすぎます。`);
  else if(fA<fMin/1.06)items.push(`<b>${fmtT(e.t)}のままなら</b>開放の${fmtF(fMin)}でも${fmtAbs(2*L2(fMin/fA))}暗いです。`);
  else{const fN=fs[idxNear(fs,fA)];items.push(`<b>${fmtT(e.t)}のままなら</b><span class="num">${fmtF(fN)}</span>${tip(2*L2(fA/fN))}`);}
  let best=null;fs.forEach((f,i)=>{const ti=idxNear(sp,f*f/k),dd=L2(sp[ti]/(f*f/k)),sc=Math.abs(dd)*4+(sp[ti]>1.01/cam.focal?3:0)+Math.abs(L2(f/8))*0.7;if(!best||sc<best.sc)best={i,ti,dd,sc};});
+ autoCells(cam,k,best&&Math.abs(best.dd)<=1?best.i:-1);
  if(best&&Math.abs(best.dd)<=1)items.push(`<b>迷ったら</b><span class="num">${fmtF(fs[best.i])}・${fmtT(sp[best.ti])}</span>${tip(best.dd)}　<button class="btn sm" data-act="pick" data-fi="${best.i}" data-ti="${best.ti}">この設定にする</button><br><span class="small muted">手ブレしにくい速さで、f/8付近を優先して選んでいます。</span>`);
  sg.innerHTML=items.map(x=>`<li>${x}</li>`).join('');
- eq.innerHTML='<thead><tr><th>絞り</th><th>シャッター</th><th>ずれ</th><th>メモ</th></tr></thead><tbody>'+fs.map((f,i)=>{const t0=f*f/k,ti=idxNear(sp,t0),dd=L2(sp[ti]/t0);let note='',ok=true;
-  if(t0>slow*1.12){note='B（バルブ）で約'+fmtSec(t0);ok=false}else if(t0<fast/1.12){note='最高速でも明るすぎ';ok=false}else if(sp[ti]>1.01/cam.focal)note='手ブレ注意';
+ eq.innerHTML='<thead><tr><th>絞り</th><th>シャッター</th><th>ずれ</th><th>メモ</th></tr></thead><tbody>'+fs.map((f,i)=>{const t0=f*f/k,ti=tiFor(cam,i,t0),dd=L2(sp[ti]/t0);let note='',ok=true;
+  if(tooSlow(cam,t0)){note='B（バルブ）で約'+fmtSec(t0);ok=false}else if(tooFast(cam,t0)){note='最高速でも明るすぎ';ok=false}else if(sp[ti]>1.01/cam.focal)note='手ブレ注意';
   return `<tr class="${f===e.f?'cur':''}${ok?'':' na'}"${ok?` data-fi="${i}" data-ti="${ti}"`:''}><td>${fmtF(f)}</td><td>${ok?fmtT(sp[ti]):'—'}</td><td>${ok?(Math.abs(dd)>0.17?fmtStops(dd):'±0'):''}</td><td>${note}</td></tr>`}).join('')+'</tbody>';
 }
+/* 絞りごとのシャッター速度（自動） */
+/* カメラの速さの端を少し外れても、「ちょうどいい」の幅に入るなら使えるとみなす（ネガは+⅔段まで、リバーサルは±⅓段まで） */
+const okR=()=>(LAT[state.exp.type]||LAT.cn).i,tooSlow=(cam,t)=>L2(Math.max(...cam.speeds)/t)<okR()[0]-.01,tooFast=(cam,t)=>L2(Math.min(...cam.speeds)/t)>okR()[1]+.01;
+/* 測り続けている間は、隣り合う速さの境目で表示がちらつかないように、少しだけ今の速さを優先する */
+const lastTi={};
+function tiFor(cam,i,t0){const sp=cam.speeds,n=idxNear(sp,t0),key=cam.id+'/'+i,o=lastTi[key],off=x=>Math.abs(L2(sp[x]/t0));
+ if(state.exp.src==='live'&&LV.stream&&!shotMode()&&!LV.hold&&sp[o]&&off(o)-off(n)<0.15)return o;return lastTi[key]=n;}
+/* 押している途中で枠が消えないよう、作り直さずに文字だけ変える */
+let cellKey='';
+function autoCells(cam,k,best){const box=$('#a-cells'),key=cam.id+'/'+cam.fs.join(),e=state.exp;$('#auto-btn').textContent=state.settings.autoT?'自分で決める':'自動で出す';
+ if(cellKey!==key){cellKey=key;box.style.setProperty('--n',cam.fs.length>8?5:4);box.classList.toggle('n5',cam.fs.length>8);box.innerHTML=cam.fs.map((f,i)=>`<button data-act="af" data-i="${i}"><span>${fmtF(f)}</span><b></b><i></i></button>`).join('');}
+ [...box.children].forEach((b,i)=>{const f=cam.fs[i],t0=k?f*f/k:0,dark=k&&tooSlow(cam,t0),lite=k&&tooFast(cam,t0),t=k&&!dark&&!lite?cam.speeds[tiFor(cam,i,t0)]:0;
+  const put=(el,x)=>{if(el.textContent!==x)el.textContent=x;};put(b.children[1],t?fmtT(t):'—');put(b.children[2],dark?'暗すぎ':lite?'明るすぎ':!t?'':t>1.01/cam.focal?'手ブレ注意':i===best?'迷ったら':Math.abs(L2(t/t0))>=0.5?fmtStops(L2(t/t0)):'');
+  b.className=dark||lite?'na':'';b.setAttribute('aria-pressed',String(f===e.f));});}
+function autoText(cam,k,d,hand){const e=state.exp,tA=e.f*e.f/k,dark=tooSlow(cam,tA),lite=tooFast(cam,tA);
+ if(dark||lite){$('#gauge').className='gauge auto lv3';$('#v-main').innerHTML=`${fmtF(e.f)}<span class="num">では${dark?'暗すぎ':'明るすぎ'}</span>`;$('#v-sub').textContent='このカメラの速さでは合いません。上の表から、速さが出ている絞りを選んでください。';return;}
+ $('#gauge').className='gauge auto lv0';$('#v-main').innerHTML=`${fmtF(e.f)}・${fmtT(e.t)}${Math.abs(d)>0.17?`<span class="num">${fmtStops(d)}</span>`:''}`;
+ $('#v-sub').textContent=`${fmtF(e.f)}で撮るなら、シャッター速度は${fmtT(e.t)}です。${Math.abs(d)>0.17?`カメラにある速さの中でいちばん近いもので、ぴったりより${fmtAbs(d)}${d>0?'明るめ':'暗め'}に写ります。`:''}${hand?`手ブレしやすい速さなので、しっかり構えるか、絞りを開けてください（${cam.focal}mmなら1/${cam.focal}より速いと安心）。`:''}`;}
 function syncMeter(){
  const e=state.exp,cam=camById(e.camId);fixFT();
  $('#m-cam').innerHTML=state.cameras.map(c=>`<option value="${c.id}"${c.id===cam.id?' selected':''}>${esc(c.name)}</option>`).join('');
@@ -782,10 +819,10 @@ function waitText(){const e=state.exp;
  if(shotMode())return ['まだ測っていません','映像の測りたい所をタップするか、「測る」を押すと、1枚撮って明るさを測ります。'];
  if(LV.mode==='rel')return ['明るさが未設定','明るさの絶対値を測れない設定か端末です。「写真」か「状況」を使ってください。'];
  return ['測光中…',''];}
-function gInfo(){const e=state.exp,n=adjStop()+e.comp+e.filt;$('#g-iso').textContent='ISO'+e.iso;$('#g-adj').textContent=n?'補正 計'+fmtStops(n):'';}
+function gInfo(){const e=state.exp,n=adjStop()+e.comp+e.filt;$('#g-iso').textContent='ISO'+e.iso;$('#g-adj').textContent=n?'補正'+fmtStops(n):'';}
 function filmSum(){const e=state.exp;$('#film-sum').textContent=`ISO${e.iso}・${TYPES[e.type]||''}・${e.comp?'補正'+fmtStops(e.comp):'補正なし'}${e.filt?'・フィルター'+fmtStops(e.filt):''}・${camById(e.camId).name}`;}
 /* いまの絞りに合うシャッター速度を、映像の横から1回で合わせる */
-function quick(tA,sp,slow,fast){const b=$('#quick'),e=state.exp;if(tA==null||e.src!=='live'){b.hidden=true;return;}b.hidden=false;
+function quick(tA,sp,slow,fast){const b=$('#quick'),e=state.exp;if(tA==null||e.src!=='live'||state.settings.autoT){b.hidden=true;return;}b.hidden=false;
  if(tA>slow*1.12||tA<fast/1.12){b.disabled=true;b.innerHTML=`${fmtF(e.f)}では<b>${tA>slow?'暗すぎ':'明るすぎ'}</b>`;return;}
  const ti=idxNear(sp,tA);b.dataset.qt=ti;b.disabled=e.t===sp[ti];b.innerHTML=`${fmtF(e.f)}なら<b>${fmtT(sp[ti])}</b>`;}
 function usePhoto(k){const r=ph&&ph[k],ev0=phEv0(),e=state.exp;if(!r||ev0==null)return false;e.photoRaw=ev0+L2(Math.max(r.y,1e-4)/0.18);e.photoLabel='写真（'+{avg:'全体の平均',center:'中央部',spot:'タップした点'}[k]+'）';e.src='photo';touchMain();syncMeter();toast('露出計にセットしました');return true;}
@@ -794,7 +831,7 @@ function fitLive(){const g=$('#lvgrid'),W=g.clientWidth;if(!W||$('#v-meter').hid
  const v=$('#lv'),ar=v.videoWidth?v.videoWidth/v.videoHeight:(canShot()?3/4:9/16),wide=ar>1.15&&W<620,gap=10;g.classList.toggle('wide',wide);
  let h=420;if(innerWidth<900){h=document.documentElement.clientHeight-(g.getBoundingClientRect().top+scrollY)-$('#gauge').offsetHeight-$('#acts').offsetHeight-gap*2-(navigator.standalone?30:10);if(wide)h-=$('.lvside').offsetHeight+gap;h=clamp(h,wide?150:210,560);}
  h=Math.floor(Math.min(h,(wide?W:W-12-128)/ar));const s=$('#lv-box').style;s.height=h+'px';s.width=Math.round(h*ar)+'px';}
-{const ro=new ResizeObserver(()=>fitLive());['#gauge','#acts','.tabs','#v-meter'].forEach(q=>ro.observe($(q)));addEventListener('resize',fitLive);}
+{const ro=new ResizeObserver(()=>requestAnimationFrame(fitLive));['#gauge','#acts','.tabs','#v-meter'].forEach(q=>ro.observe($(q)));addEventListener('resize',fitLive);}
 const lvN=()=>{const n=+state.settings.lvN;return n>0?n:1.5};
 const snap=(v,r)=>r&&r.step>0?r.min+Math.round((v-r.min)/r.step)*r.step:v;
 function lvUI(){const on=!!LV.stream,hb=$('#lv-holdbtn'),live=state.exp.src==='live',shot=shotMode(),S=state.settings;
@@ -950,6 +987,8 @@ mv.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-src
   LV.hold=!LV.hold;if(LV.hold){e.liveEv=LV.ev;LV.kept=true;touchMain();}lvUI();updateResult();return;}
  if(A==='shot-save'){shotSave();return;}
  if(A==='shot-view'||A==='shot-back'){shotView(A==='shot-view');return;}
+ if(A==='auto-t'){S.autoT=!S.autoT;touchMain();syncMeter();return;}
+ if(A==='af'){e.f=cam.fs[+b.dataset.i];touchMain();syncMeter();return;}
  if(A==='quick'){e.t=cam.speeds[+b.dataset.qt];touchMain();syncMeter();return;}
  if(A==='lcal-'||A==='lcal+'){const ck=shotMode()?'calib':'lcalib';S[ck]=clamp(Math.round(S[ck]*3+(A==='lcal+'?1:-1))/3,-3,3);LV.ev=null;touchMain();lvUI();if(shotMode()){$('#cal-out').textContent=fmtStops(S.calib);updateResult();}return;}
  if(A==='lv-copy'){copyText($('#lv-diag').textContent);return;}
@@ -962,7 +1001,7 @@ mv.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-src
  else if(A==='dc'){const f=parseFloat($('#dc-f').value),t=parseT($('#dc-t').value),iso=parseFloat($('#dc-iso').value);if(!(f>0&&t>0&&iso>0)){toast('F値・シャッター・ISOを確かめてください');return;}e.manualEv=L2(f*f/t)-L2(iso/100);e.src='ev';toast(`EV${fmtEv(e.manualEv)}をセットしました`);}
  else if(A==='cal-'||A==='cal+'){state.settings.calib=clamp(Math.round(state.settings.calib*3+(A==='cal+'?1:-1))/3,-3,3);phRead();}
  else if(A==='useph'){if(usePhoto(b.dataset.k))window.scrollTo({top:0,behavior:'smooth'});return;}
- else if(A==='logshot'){if(!state.active)return;const base=baseEv();addFrame({f:e.f,t:e.t,ev:base==null?null:r1(base),note:srcLabel()+(adjStop()?'・'+adjName():'')});return;}
+ else if(A==='logshot'){if(!state.active)return;const base=baseEv();if(S.autoT&&base==null){addFrame({note:''});toast('1枚記録しました（まだ測っていないので、絞りと速さは空欄です）');return;}addFrame({f:e.f,t:e.t,ev:base==null?null:r1(base),note:srcLabel()+(adjStop()?'・'+adjName():'')});return;}
  else return;
  touchMain();syncMeter();});
 mv.addEventListener('input',ev=>{const t=ev.target,e=state.exp;
